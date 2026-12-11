@@ -10,5 +10,8 @@
 .DS_Store
 /build/
 /app/build/
+/admin/build/
+/shared/build/
 /captures/
 DailyBite.apk
+DailyBite-Admin.apk

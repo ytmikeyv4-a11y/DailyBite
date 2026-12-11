@@ -1,4 +1,0 @@
-#Sat Dec 12 02:30:56 IST 2026
-base.0=C\:\\Users\\Alan Thomas\\Desktop\\My Projects\\DailyBite\\admin\\build\\intermediates\\dex\\release\\mergeDexRelease\\classes.dex
-path.0=classes.dex
-renamed.0=classes.dex
