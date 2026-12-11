@@ -205,7 +205,7 @@
                         android:textSize="15sp" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Forgot Password via WhatsApp OTP -->
+                <!-- Forgot Password via DailyBite Notification / WhatsApp OTP -->
                 <TextView
                     android:id="@+id/tvForgotPassword"
                     android:layout_width="wrap_content"
@@ -213,7 +213,7 @@
                     android:layout_gravity="end"
                     android:layout_marginTop="10dp"
                     android:paddingVertical="4dp"
-                    android:text="Forgot Password? (WhatsApp OTP)"
+                    android:text="Forgot Password?"
                     android:textColor="@color/yolk_deep"
                     android:textSize="13.5sp"
                     android:textStyle="bold" />

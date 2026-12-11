@@ -1,5 +1,6 @@
 package com.dailybite.rajkot.fragment;
 
+import android.Manifest;
 import android.accounts.AccountManager;
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -8,6 +9,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -26,6 +28,7 @@ import com.dailybite.rajkot.R;
 import com.dailybite.rajkot.db.DailyBiteDbHelper;
 import com.dailybite.rajkot.model.UserRecord;
 import com.dailybite.rajkot.util.AuthValidator;
+import com.dailybite.rajkot.util.OtpNotificationHelper;
 import com.dailybite.rajkot.util.SettingsPrefs;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
@@ -48,6 +51,16 @@ public class AuthFragment extends Fragment {
     private TextInputEditText etName, etEmail, etPhone, etPassword, etAddress;
 
     private final SecureRandom secureRandom = new SecureRandom();
+    private Runnable pendingNotificationAction;
+
+    private final ActivityResultLauncher<String> notificationPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                Runnable action = pendingNotificationAction;
+                pendingNotificationAction = null;
+                if (action != null) {
+                    action.run();
+                }
+            });
 
     private final ActivityResultLauncher<Intent> gmailAccountPickerLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
@@ -330,11 +343,58 @@ public class AuthFragment extends Fragment {
         final boolean[] onStep2 = {false};
 
         AlertDialog dialog = new AlertDialog.Builder(requireContext())
-                .setTitle("Reset Password via WhatsApp")
+                .setTitle("Reset Password via DailyBite OTP")
                 .setView(view)
                 .setNegativeButton("Cancel", null)
-                .setPositiveButton("Send WhatsApp OTP", null)
+                .setPositiveButton("Send OTP", null)
                 .create();
+
+        final Runnable deliverOtp = () -> {
+            if (!isAdded() || generatedOtp[0] == null || targetPhone[0] == null) {
+                return;
+            }
+            boolean posted = OtpNotificationHelper.showOtpNotification(
+                    requireContext(), generatedOtp[0], targetPhone[0]);
+            onStep2[0] = true;
+            step1.setVisibility(View.GONE);
+            step2.setVisibility(View.VISIBLE);
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setText("Verify & Reset");
+
+            if (posted) {
+                tvOtpInfo.setTextColor(ContextCompat.getColor(requireContext(), R.color.green_active));
+                tvOtpInfo.setText("🔔 DailyBite sent a 6-digit OTP to your notification bar for +91 "
+                        + targetPhone[0] + ". Pull down the notification bar and enter it below (valid 5 mins):");
+            } else {
+                tvOtpInfo.setTextColor(ContextCompat.getColor(requireContext(), R.color.yolk_deep));
+                tvOtpInfo.setText("⚠️ Notifications are turned off on this phone. Tap 'Resend DailyBite Notification OTP' to enable alerts, or use WhatsApp Backup below (+91 "
+                        + targetPhone[0] + ").");
+            }
+        };
+
+        view.findViewById(R.id.btnResendNotificationOtp).setOnClickListener(v -> {
+            if (generatedOtp[0] == null || targetPhone[0] == null) {
+                return;
+            }
+            otpExpiresAt[0] = System.currentTimeMillis() + 5 * 60_000L;
+            if (OtpNotificationHelper.needsRuntimePermission(requireContext())) {
+                pendingNotificationAction = deliverOtp;
+                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+                return;
+            }
+            boolean posted = OtpNotificationHelper.showOtpNotification(
+                    requireContext(), generatedOtp[0], targetPhone[0]);
+            if (posted) {
+                tvOtpInfo.setTextColor(ContextCompat.getColor(requireContext(), R.color.green_active));
+                tvOtpInfo.setText("🔔 Fresh DailyBite OTP sent to your notification bar for +91 "
+                        + targetPhone[0] + " (valid 5 mins):");
+                Toast.makeText(requireContext(), "🔔 DailyBite OTP resent to notification bar!", Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(requireContext(),
+                        "Enable notifications for DailyBite in Settings, or use WhatsApp Backup.",
+                        Toast.LENGTH_LONG).show();
+                openAppNotificationSettings();
+            }
+        });
 
         view.findViewById(R.id.btnResendWhatsappOtp).setOnClickListener(v -> {
             if (generatedOtp[0] != null && targetPhone[0] != null) {
@@ -356,7 +416,7 @@ public class AuthFragment extends Fragment {
                     return;
                 }
                 if (!AuthValidator.isValidIndianMobile(phone)) {
-                    tilFPhone.setError("Enter a valid 10-digit WhatsApp mobile number");
+                    tilFPhone.setError("Enter a valid 10-digit registered mobile number");
                     return;
                 }
 
@@ -366,19 +426,17 @@ public class AuthFragment extends Fragment {
                     return;
                 }
 
-                String otp = String.valueOf(100000 + secureRandom.nextInt(900000));
-                generatedOtp[0] = otp;
+                generatedOtp[0] = String.valueOf(100000 + secureRandom.nextInt(900000));
                 targetEmail[0] = email;
                 targetPhone[0] = phone;
                 otpExpiresAt[0] = System.currentTimeMillis() + 5 * 60_000L;
-                onStep2[0] = true;
 
-                step1.setVisibility(View.GONE);
-                step2.setVisibility(View.VISIBLE);
-                tvOtpInfo.setText("📲 WhatsApp opened for +91 " + phone + ". Send/copy the 6-digit OTP and enter it below (valid 5 mins):");
-                dialog.getButton(AlertDialog.BUTTON_POSITIVE).setText("Verify & Reset");
-
-                launchWhatsAppOtp(phone, otp);
+                if (OtpNotificationHelper.needsRuntimePermission(requireContext())) {
+                    pendingNotificationAction = deliverOtp;
+                    notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+                } else {
+                    deliverOtp.run();
+                }
             } else {
                 tilOtp.setError(null);
                 tilNewPass.setError(null);
@@ -389,7 +447,7 @@ public class AuthFragment extends Fragment {
                 String confirmPass = textOf(etConfirmPass);
 
                 if (System.currentTimeMillis() > otpExpiresAt[0]) {
-                    tilOtp.setError("OTP expired. Tap Re-open WhatsApp with OTP.");
+                    tilOtp.setError("OTP expired. Tap Resend DailyBite Notification OTP.");
                     return;
                 }
                 if (!enteredOtp.equals(generatedOtp[0])) {
@@ -414,6 +472,21 @@ public class AuthFragment extends Fragment {
         }));
 
         dialog.show();
+    }
+
+    private void openAppNotificationSettings() {
+        Intent intent = new Intent();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            intent.setAction(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+            intent.putExtra(Settings.EXTRA_APP_PACKAGE, requireContext().getPackageName());
+        } else {
+            intent.setAction(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+            intent.setData(Uri.fromParts("package", requireContext().getPackageName(), null));
+        }
+        try {
+            startActivity(intent);
+        } catch (ActivityNotFoundException ignored) {
+        }
     }
 
     private void launchWhatsAppOtp(String tenDigitPhone, String otp) {
