@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DailyBite</string>
+    <string name="tagline">All Over Rajkot Food Delivery &amp; Monthly Tiffins</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_tiffin">Tiffins</string>
+    <string name="nav_location">Location</string>
+    <string name="nav_cart">Cart</string>
+    <string name="nav_orders">Orders</string>
+</resources>

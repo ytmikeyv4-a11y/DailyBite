@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="yolk">#F5A623</color>
+    <color name="yolk_deep">#D4841A</color>
+    <color name="cream">#FFFDF8</color>
+    <color name="ink">#1A1A1A</color>
+    <color name="ink_soft">#3D3D3D</color>
+    <color name="muted">#888888</color>
+    <color name="white">#FFFFFF</color>
+    <color name="card_border">#2EF5A623</color>
+    <color name="badge_red">#D0021B</color>
+    <color name="emoji_bg">#FFF4DB</color>
+    <color name="green_active">#1E8E3E</color>
+</resources>
