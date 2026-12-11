@@ -26,14 +26,18 @@ jobs:
           java-version: 17
           cache: gradle
 
+      - name: Compute version metadata
+        run: |
+          VC=$((GITHUB_RUN_NUMBER + 1))
+          VN="1.$GITHUB_RUN_NUMBER"
+          echo "VC=$VC" >> "$GITHUB_ENV"
+          echo "VN=$VN" >> "$GITHUB_ENV"
+
       - name: Make gradlew executable
         run: chmod +x gradlew
 
       - name: Build Debug APK
-        env:
-          VC: ${{ github.run_number + 1 }}
-          VN: 1.${{ github.run_number }}
-        run: ./gradlew assembleDebug -Pvc=$VC -Pvn=$VN --no-daemon
+        run: ./gradlew assembleDebug -Pvc=${{ env.VC }} -Pvn=${{ env.VN }} --no-daemon
 
       - name: Prepare DailyBite.apk
         run: cp app/build/outputs/apk/debug/app-debug.apk DailyBite.apk
@@ -41,27 +45,27 @@ jobs:
       - name: Publish APK to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.${{ github.run_number }}
-          name: DailyBite v1.${{ github.run_number }}
+          tag_name: v${{ env.VN }}
+          name: DailyBite v${{ env.VN }}
           files: DailyBite.apk
           make_latest: true
 
       - name: Update version.json for In-App Auto-Updater
-        env:
-          VC: ${{ github.run_number + 1 }}
-          VN: 1.${{ github.run_number }}
-          REPO: ${{ github.repository }}
         run: |
-          cat > version.json <<EOF
-          {
-            "versionCode": $VC,
-            "versionName": "$VN",
-            "apkUrl": "https://github.com/$REPO/releases/latest/download/DailyBite.apk",
-            "releaseNotes": "DailyBite v$VN — Latest automated update from GitHub."
+          python3 - <<'PY'
+          import json, os
+          data = {
+              "versionCode": int(os.environ["VC"]),
+              "versionName": os.environ["VN"],
+              "apkUrl": f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/latest/download/DailyBite.apk",
+              "releaseNotes": f"DailyBite v{os.environ['VN']} — Latest automated update from GitHub."
           }
-          EOF
+          with open("version.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, indent=2)
+              f.write("\n")
+          PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add version.json
-          git commit -m "chore: bump version.json to v$VN [skip ci]"
+          git commit -m "chore: bump version.json to v${{ env.VN }} [skip ci]"
           git push
