@@ -14,6 +14,7 @@ public final class SettingsPrefs {
     private static final String KEY_USER_PHONE = "user_phone";
     private static final String KEY_USER_EMAIL = "user_email";
     private static final String KEY_DEFAULT_ADDRESS = "default_address";
+    private static final String KEY_AUTH_PROVIDER = "auth_provider";
     private static final String KEY_ORDER_ALERTS = "order_alerts";
     private static final String KEY_TIFFIN_REMINDERS = "tiffin_reminders";
     private static final String KEY_CONTACTLESS = "contactless_delivery";
@@ -37,13 +38,22 @@ public final class SettingsPrefs {
     }
 
     public static void login(Context context, String name, String phone, String email, String address) {
+        login(context, name, phone, email, address, "EMAIL");
+    }
+
+    public static void login(Context context, String name, String phone, String email, String address, String provider) {
         prefs(context).edit()
                 .putBoolean(KEY_LOGGED_IN, true)
                 .putString(KEY_USER_NAME, name != null ? name.trim() : "")
                 .putString(KEY_USER_PHONE, phone != null ? phone.trim() : "")
                 .putString(KEY_USER_EMAIL, email != null ? email.trim() : "")
                 .putString(KEY_DEFAULT_ADDRESS, address != null ? address.trim() : "")
+                .putString(KEY_AUTH_PROVIDER, provider != null ? provider : "EMAIL")
                 .apply();
+    }
+
+    public static String getAuthProvider(Context context) {
+        return prefs(context).getString(KEY_AUTH_PROVIDER, "EMAIL");
     }
 
     public static void logout(Context context) {

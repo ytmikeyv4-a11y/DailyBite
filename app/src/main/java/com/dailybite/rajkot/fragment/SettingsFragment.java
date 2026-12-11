@@ -17,6 +17,7 @@ import androidx.fragment.app.Fragment;
 
 import com.dailybite.rajkot.MainActivity;
 import com.dailybite.rajkot.R;
+import com.dailybite.rajkot.util.AuthValidator;
 import com.dailybite.rajkot.util.GitHubSyncManager;
 import com.dailybite.rajkot.util.SettingsPrefs;
 
@@ -54,8 +55,8 @@ public class SettingsFragment extends Fragment {
         tvPaymentValue = view.findViewById(R.id.tvPaymentValue);
         tvGithubRepoValue = view.findViewById(R.id.tvGithubRepoValue);
 
-        view.findViewById(R.id.btnSettingsLogin).setOnClickListener(v -> showLoginDialog(false));
-        view.findViewById(R.id.btnEditProfile).setOnClickListener(v -> showLoginDialog(true));
+        view.findViewById(R.id.btnSettingsLogin).setOnClickListener(v -> activity.openAuth());
+        view.findViewById(R.id.btnEditProfile).setOnClickListener(v -> showEditProfileDialog());
         view.findViewById(R.id.btnSettingsLogout).setOnClickListener(v -> confirmLogout());
 
         bindSwitch(view, R.id.swOrderAlerts,
@@ -127,12 +128,14 @@ public class SettingsFragment extends Fragment {
             String phone = SettingsPrefs.getUserPhone(requireContext());
             String email = SettingsPrefs.getUserEmail(requireContext());
             String addr = SettingsPrefs.getDefaultAddress(requireContext());
+            String provider = SettingsPrefs.getAuthProvider(requireContext());
 
             tvAvatarLetter.setText(!name.isEmpty()
                     ? name.substring(0, 1).toUpperCase(Locale.US)
                     : "D");
             tvProfileName.setText(name);
-            String contact = email.isEmpty() ? phone : (phone + " • " + email);
+            String badge = "GMAIL".equals(provider) ? "Gmail • " : "";
+            String contact = email.isEmpty() ? ("+91 " + phone) : (badge + "+91 " + phone + " • " + email);
             tvProfileContact.setText(contact);
             tvProfileAddress.setText(!addr.isEmpty() ? "📍 " + addr : "📍 No default address saved yet");
         } else {
@@ -182,7 +185,7 @@ public class SettingsFragment extends Fragment {
                 .show();
     }
 
-    private void showLoginDialog(boolean editMode) {
+    private void showEditProfileDialog() {
         View dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_login, null);
         EditText etName = dialogView.findViewById(R.id.etLoginName);
         EditText etPhone = dialogView.findViewById(R.id.etLoginPhone);
@@ -191,45 +194,50 @@ public class SettingsFragment extends Fragment {
         EditText etAddress = dialogView.findViewById(R.id.etLoginAddress);
 
         MainActivity activity = (MainActivity) requireActivity();
+        String oldEmail = SettingsPrefs.getUserEmail(requireContext());
+        String provider = SettingsPrefs.getAuthProvider(requireContext());
 
-        if (editMode) {
-            etName.setText(SettingsPrefs.getUserName(requireContext()));
-            etPhone.setText(SettingsPrefs.getUserPhone(requireContext()));
-            etEmail.setText(SettingsPrefs.getUserEmail(requireContext()));
-            etAddress.setText(SettingsPrefs.getDefaultAddress(requireContext()));
-            etPassword.setVisibility(View.GONE);
-        } else if (activity.hasVerifiedLocation && !activity.selectedAddress.isEmpty()) {
-            etAddress.setText(activity.selectedAddress);
-        }
+        etName.setText(SettingsPrefs.getUserName(requireContext()));
+        etPhone.setText(SettingsPrefs.getUserPhone(requireContext()));
+        etEmail.setText(oldEmail);
+        etAddress.setText(SettingsPrefs.getDefaultAddress(requireContext()));
+        etPassword.setVisibility(View.GONE);
 
         AlertDialog dialog = new AlertDialog.Builder(requireContext())
-                .setTitle(editMode ? "Edit DailyBite Profile" : "Log In to DailyBite")
+                .setTitle("Edit DailyBite Profile")
                 .setView(dialogView)
                 .setNegativeButton("Cancel", null)
-                .setPositiveButton(editMode ? "Save Changes" : "Log In", null)
+                .setPositiveButton("Save Changes", null)
                 .create();
 
         dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             String name = etName.getText().toString().trim();
-            String phone = etPhone.getText().toString().trim();
-            String email = etEmail.getText().toString().trim();
-            String password = etPassword.getText().toString();
+            String phone = AuthValidator.normalizeIndianMobile(etPhone.getText().toString());
+            String email = AuthValidator.normalizeEmail(etEmail.getText().toString());
             String address = etAddress.getText().toString().trim();
 
-            if (name.isEmpty() || phone.length() < 10) {
-                Toast.makeText(requireContext(), "Please enter your name and valid mobile number.", Toast.LENGTH_SHORT).show();
+            if (name.length() < 2) {
+                Toast.makeText(requireContext(), "Enter your valid full name.", Toast.LENGTH_SHORT).show();
                 return;
             }
-            if (!editMode && password.length() < 4) {
-                Toast.makeText(requireContext(), "Password must be at least 4 characters.", Toast.LENGTH_SHORT).show();
+            if (!AuthValidator.isValidEmail(email)) {
+                Toast.makeText(requireContext(), "Enter a valid email address (e.g. name@gmail.com).", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            if (!AuthValidator.isValidIndianMobile(phone)) {
+                Toast.makeText(requireContext(), "Enter a valid 10-digit Indian mobile number.", Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            SettingsPrefs.login(requireContext(), name, phone, email, address);
+            String err = activity.getDbHelper().updateUserProfile(oldEmail, name, email, phone, address);
+            if (err != null) {
+                Toast.makeText(requireContext(), err, Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            SettingsPrefs.login(requireContext(), name, phone, email, address, provider);
             refreshUi(activity);
-            Toast.makeText(requireContext(),
-                    editMode ? "✅ Profile updated" : "✅ Welcome, " + name + "!",
-                    Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), "✅ Profile updated", Toast.LENGTH_SHORT).show();
             dialog.dismiss();
         }));
 

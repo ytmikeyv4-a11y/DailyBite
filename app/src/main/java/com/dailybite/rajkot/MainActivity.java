@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
 import com.dailybite.rajkot.db.DailyBiteDbHelper;
+import com.dailybite.rajkot.fragment.AuthFragment;
 import com.dailybite.rajkot.fragment.CartFragment;
 import com.dailybite.rajkot.fragment.HomeFragment;
 import com.dailybite.rajkot.fragment.LocationFragment;
@@ -76,6 +77,8 @@ public class MainActivity extends AppCompatActivity {
                 if (current instanceof HomeFragment) {
                     setEnabled(false);
                     getOnBackPressedDispatcher().onBackPressed();
+                } else if (current instanceof AuthFragment) {
+                    openSettings();
                 } else {
                     showHome();
                 }
@@ -109,6 +112,14 @@ public class MainActivity extends AppCompatActivity {
         getSupportFragmentManager()
                 .beginTransaction()
                 .replace(R.id.fragmentContainer, new SettingsFragment())
+                .commit();
+    }
+
+    public void openAuth() {
+        bottomNav.getMenu().setGroupCheckable(0, false, true);
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.fragmentContainer, new AuthFragment())
                 .commit();
     }
 

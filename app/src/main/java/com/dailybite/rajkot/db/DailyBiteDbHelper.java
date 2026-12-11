@@ -10,7 +10,11 @@ import com.dailybite.rajkot.model.CartItem;
 import com.dailybite.rajkot.model.MenuItem;
 import com.dailybite.rajkot.model.OrderRecord;
 import com.dailybite.rajkot.model.TiffinSubscription;
+import com.dailybite.rajkot.model.UserRecord;
+import com.dailybite.rajkot.util.AuthValidator;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -20,12 +24,13 @@ import java.util.Locale;
 public class DailyBiteDbHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "dailybite_rajkot.db";
-    private static final int DATABASE_VERSION = 2;
+    private static final int DATABASE_VERSION = 3;
 
     public static final String TABLE_MENU = "menu_items";
     public static final String TABLE_CART = "cart_items";
     public static final String TABLE_ORDERS = "orders";
     public static final String TABLE_TIFFINS = "tiffin_subscriptions";
+    public static final String TABLE_USERS = "users";
 
     public DailyBiteDbHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
@@ -76,16 +81,27 @@ public class DailyBiteDbHelper extends SQLiteOpenHelper {
                 "start_date TEXT NOT NULL," +
                 "status TEXT NOT NULL)");
 
+        createUsersTable(db);
         seedMenuItems(db);
+    }
+
+    private void createUsersTable(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS " + TABLE_USERS + " (" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                "name TEXT NOT NULL," +
+                "email TEXT UNIQUE NOT NULL," +
+                "phone TEXT NOT NULL," +
+                "password_hash TEXT NOT NULL," +
+                "address TEXT," +
+                "auth_provider TEXT NOT NULL," +
+                "created_at TEXT NOT NULL)");
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_MENU);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_CART);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_ORDERS);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_TIFFINS);
-        onCreate(db);
+        if (oldVersion < 3) {
+            createUsersTable(db);
+        }
     }
 
     private void insertMenuSeed(SQLiteDatabase db, String name, String category, String desc, int price, String badge, String emoji, String imageAsset) {
@@ -368,5 +384,131 @@ public class DailyBiteDbHelper extends SQLiteOpenHelper {
         }
         c.close();
         return list;
+    }
+
+    private String sha256(String raw) {
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            byte[] bytes = md.digest((raw != null ? raw : "").getBytes(StandardCharsets.UTF_8));
+            StringBuilder sb = new StringBuilder();
+            for (byte b : bytes) {
+                sb.append(String.format(Locale.US, "%02x", b));
+            }
+            return sb.toString();
+        } catch (Exception e) {
+            return raw != null ? raw : "";
+        }
+    }
+
+    public UserRecord findUserByEmail(String rawEmail) {
+        String email = AuthValidator.normalizeEmail(rawEmail);
+        if (email.isEmpty()) return null;
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor c = db.rawQuery(
+                "SELECT id, name, email, phone, address, auth_provider FROM " + TABLE_USERS + " WHERE email = ?",
+                new String[]{email});
+        UserRecord user = null;
+        if (c.moveToFirst()) {
+            user = new UserRecord(c.getInt(0), c.getString(1), c.getString(2), c.getString(3), c.getString(4), c.getString(5));
+        }
+        c.close();
+        return user;
+    }
+
+    public UserRecord findUserByEmailAndPhone(String rawEmail, String rawPhone) {
+        String email = AuthValidator.normalizeEmail(rawEmail);
+        String phone = AuthValidator.normalizeIndianMobile(rawPhone);
+        if (email.isEmpty() || phone.isEmpty()) return null;
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor c = db.rawQuery(
+                "SELECT id, name, email, phone, address, auth_provider FROM " + TABLE_USERS + " WHERE email = ? AND phone = ?",
+                new String[]{email, phone});
+        UserRecord user = null;
+        if (c.moveToFirst()) {
+            user = new UserRecord(c.getInt(0), c.getString(1), c.getString(2), c.getString(3), c.getString(4), c.getString(5));
+        }
+        c.close();
+        return user;
+    }
+
+    /**
+     * Registers a new DailyBite user. Returns null on success or a human-readable error message.
+     */
+    public String registerUser(String name, String rawEmail, String rawPhone, String password, String address, String provider) {
+        String email = AuthValidator.normalizeEmail(rawEmail);
+        String phone = AuthValidator.normalizeIndianMobile(rawPhone);
+        if (findUserByEmail(email) != null) {
+            return "An account with this email already exists. Please Sign In.";
+        }
+        String now = new SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault()).format(new Date());
+        ContentValues cv = new ContentValues();
+        cv.put("name", name != null ? name.trim() : "");
+        cv.put("email", email);
+        cv.put("phone", phone);
+        cv.put("password_hash", sha256(password));
+        cv.put("address", address != null ? address.trim() : "");
+        cv.put("auth_provider", provider != null ? provider : "EMAIL");
+        cv.put("created_at", now);
+
+        long rowId = getWritableDatabase().insert(TABLE_USERS, null, cv);
+        return rowId > 0 ? null : "Could not create account. Please try again.";
+    }
+
+    public UserRecord authenticateUser(String rawEmail, String password) {
+        String email = AuthValidator.normalizeEmail(rawEmail);
+        String hash = sha256(password);
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor c = db.rawQuery(
+                "SELECT id, name, email, phone, address, auth_provider FROM " + TABLE_USERS + " WHERE email = ? AND password_hash = ?",
+                new String[]{email, hash});
+        UserRecord user = null;
+        if (c.moveToFirst()) {
+            user = new UserRecord(c.getInt(0), c.getString(1), c.getString(2), c.getString(3), c.getString(4), c.getString(5));
+        }
+        c.close();
+        return user;
+    }
+
+    public UserRecord upsertGmailUser(String name, String rawEmail, String rawPhone, String address) {
+        String email = AuthValidator.normalizeEmail(rawEmail);
+        String phone = AuthValidator.normalizeIndianMobile(rawPhone);
+        UserRecord existing = findUserByEmail(email);
+        if (existing != null) {
+            ContentValues cv = new ContentValues();
+            cv.put("name", name != null && !name.trim().isEmpty() ? name.trim() : existing.name);
+            if (!phone.isEmpty()) cv.put("phone", phone);
+            if (address != null && !address.trim().isEmpty()) cv.put("address", address.trim());
+            cv.put("auth_provider", "GMAIL");
+            getWritableDatabase().update(TABLE_USERS, cv, "email = ?", new String[]{email});
+        } else {
+            registerUser(name, email, phone, "GMAIL_AUTH_" + System.currentTimeMillis(), address, "GMAIL");
+        }
+        return findUserByEmail(email);
+    }
+
+    public boolean updatePassword(String rawEmail, String newPassword) {
+        String email = AuthValidator.normalizeEmail(rawEmail);
+        ContentValues cv = new ContentValues();
+        cv.put("password_hash", sha256(newPassword));
+        return getWritableDatabase().update(TABLE_USERS, cv, "email = ?", new String[]{email}) > 0;
+    }
+
+    public String updateUserProfile(String oldRawEmail, String name, String newRawEmail, String rawPhone, String address) {
+        String oldEmail = AuthValidator.normalizeEmail(oldRawEmail);
+        String newEmail = AuthValidator.normalizeEmail(newRawEmail);
+        String phone = AuthValidator.normalizeIndianMobile(rawPhone);
+        if (!oldEmail.equals(newEmail) && findUserByEmail(newEmail) != null) {
+            return "Another account already uses this email.";
+        }
+        ContentValues cv = new ContentValues();
+        cv.put("name", name != null ? name.trim() : "");
+        cv.put("email", newEmail);
+        cv.put("phone", phone);
+        cv.put("address", address != null ? address.trim() : "");
+        int updated = getWritableDatabase().update(TABLE_USERS, cv, "email = ?", new String[]{oldEmail});
+        if (updated == 0) {
+            registerUser(name, newEmail, phone, "PROFILE_" + System.currentTimeMillis(), address, "EMAIL");
+        }
+        return null;
     }
 }
