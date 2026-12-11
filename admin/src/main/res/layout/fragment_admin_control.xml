@@ -86,16 +86,62 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:letterSpacing="0.08"
-                    android:text="OWNER PIN LOCK"
+                    android:text="OWNER GMAIL &amp; PIN LOCK"
                     android:textColor="@color/yolk_deep"
                     android:textSize="11sp"
                     android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/rowAdminRecoveryGmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="6dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="📧  Owner Recovery Gmail &amp; Mobile"
+                            android:textColor="@color/ink"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvAdminRecoveryValue"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Not linked yet — Tap to add @gmail.com for Forgot PIN"
+                            android:textColor="@color/yolk_deep"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Set"
+                        android:textColor="@color/yolk_deep"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#15000000" />
 
                 <TextView
                     android:id="@+id/btnChangeAdminPin"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
                     android:paddingVertical="8dp"
                     android:text="🔑  Change Secret Admin PIN"
                     android:textColor="@color/ink"

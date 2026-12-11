@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 import com.dailybite.shared.model.CloudStoreStatus;
+import com.dailybite.shared.util.AuthValidator;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -23,6 +24,8 @@ public final class AdminPrefs {
     private static final String KEY_LAST_SYNC_SEC = "admin_last_sync_sec";
     private static final String KEY_GH_REPO = "admin_gh_repo";
     private static final String KEY_GH_BRANCH = "admin_gh_branch";
+    private static final String KEY_ADMIN_GMAIL = "admin_recovery_gmail";
+    private static final String KEY_ADMIN_MOBILE = "admin_recovery_mobile";
 
     public static final String DEFAULT_PIN = "2026";
     public static final String DEFAULT_GITHUB_REPO = "ytmikeyv4-a11y/DailyBite";
@@ -52,6 +55,42 @@ public final class AdminPrefs {
                 .putString(KEY_PIN_HASH, hashPin(newPin.trim()))
                 .putBoolean(KEY_CUSTOM_PIN_SET, true)
                 .apply();
+    }
+
+    public static String getAdminGmail(Context context) {
+        return prefs(context).getString(KEY_ADMIN_GMAIL, "");
+    }
+
+    public static String getAdminMobile(Context context) {
+        return prefs(context).getString(KEY_ADMIN_MOBILE, "");
+    }
+
+    public static boolean hasRecoveryProfile(Context context) {
+        return AuthValidator.isValidGmail(getAdminGmail(context))
+                && AuthValidator.isValidIndianMobile(getAdminMobile(context));
+    }
+
+    public static void saveRecoveryProfile(Context context, String rawGmail, String rawMobile) {
+        String gmail = AuthValidator.normalizeEmail(rawGmail);
+        String mobile = AuthValidator.normalizeIndianMobile(rawMobile);
+        prefs(context).edit()
+                .putString(KEY_ADMIN_GMAIL, gmail)
+                .putString(KEY_ADMIN_MOBILE, mobile)
+                .apply();
+    }
+
+    public static boolean matchesRecoveryProfile(Context context, String rawGmail, String rawMobile) {
+        if (!hasRecoveryProfile(context)) return false;
+        String gmail = AuthValidator.normalizeEmail(rawGmail);
+        String mobile = AuthValidator.normalizeIndianMobile(rawMobile);
+        return getAdminGmail(context).equals(gmail) && getAdminMobile(context).equals(mobile);
+    }
+
+    public static String getMaskedGmail(Context context) {
+        String gmail = getAdminGmail(context);
+        int at = gmail.indexOf('@');
+        if (at <= 1) return gmail;
+        return gmail.charAt(0) + "***" + gmail.substring(at);
     }
 
     public static boolean isStoreOpen(Context context) {

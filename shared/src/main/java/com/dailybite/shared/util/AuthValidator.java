@@ -1,4 +1,4 @@
-package com.dailybite.rajkot.util;
+package com.dailybite.shared.util;
 
 import android.util.Patterns;
 
@@ -55,7 +55,6 @@ public final class AuthValidator {
         if (!INDIAN_MOBILE_PATTERN.matcher(digits).matches()) {
             return false;
         }
-        // Reject obvious fake repeated numbers like 9999999999 or 6666666666
         return !digits.matches("(.)\\1{9}");
     }
 }

@@ -11,7 +11,7 @@ import com.dailybite.rajkot.model.MenuItem;
 import com.dailybite.rajkot.model.OrderRecord;
 import com.dailybite.rajkot.model.TiffinSubscription;
 import com.dailybite.rajkot.model.UserRecord;
-import com.dailybite.rajkot.util.AuthValidator;
+import com.dailybite.shared.util.AuthValidator;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;

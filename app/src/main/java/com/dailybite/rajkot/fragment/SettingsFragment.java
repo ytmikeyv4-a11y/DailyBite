@@ -17,7 +17,7 @@ import androidx.fragment.app.Fragment;
 
 import com.dailybite.rajkot.MainActivity;
 import com.dailybite.rajkot.R;
-import com.dailybite.rajkot.util.AuthValidator;
+import com.dailybite.shared.util.AuthValidator;
 import com.dailybite.rajkot.util.GitHubSyncManager;
 import com.dailybite.rajkot.util.SettingsPrefs;
 

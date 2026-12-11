@@ -1,8 +1,11 @@
 package com.dailybite.admin.fragment;
 
+import android.accounts.AccountManager;
+import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.InputType;
 import android.view.LayoutInflater;
@@ -13,9 +16,12 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.SwitchCompat;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import com.dailybite.admin.AdminMainActivity;
@@ -24,6 +30,9 @@ import com.dailybite.admin.service.AdminLiveService;
 import com.dailybite.admin.util.AdminNotificationHelper;
 import com.dailybite.admin.util.AdminPrefs;
 import com.dailybite.shared.model.CloudOrderEvent;
+import com.dailybite.shared.util.AuthValidator;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -31,7 +40,18 @@ import java.util.Locale;
 
 public class AdminControlFragment extends Fragment implements AdminRefreshable {
 
-    private TextView tvRepoValue;
+    private TextView tvRepoValue, tvRecoveryValue;
+    private TextInputEditText activeDialogGmailInput;
+
+    private final ActivityResultLauncher<Intent> gmailPickerLauncher =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
+                    String picked = result.getData().getStringExtra(AccountManager.KEY_ACCOUNT_NAME);
+                    if (picked != null && !picked.trim().isEmpty() && activeDialogGmailInput != null) {
+                        activeDialogGmailInput.setText(AuthValidator.normalizeEmail(picked));
+                    }
+                }
+            });
 
     @Nullable
     @Override
@@ -47,6 +67,7 @@ public class AdminControlFragment extends Fragment implements AdminRefreshable {
 
         SwitchCompat swLive = view.findViewById(R.id.swAdminLiveAlerts);
         tvRepoValue = view.findViewById(R.id.tvAdminGithubRepoValue);
+        tvRecoveryValue = view.findViewById(R.id.tvAdminRecoveryValue);
 
         swLive.setChecked(AdminPrefs.isLiveAlertsEnabled(requireContext()));
         swLive.setOnCheckedChangeListener((buttonView, isChecked) -> {
@@ -82,6 +103,7 @@ public class AdminControlFragment extends Fragment implements AdminRefreshable {
             }
         });
 
+        view.findViewById(R.id.rowAdminRecoveryGmail).setOnClickListener(v -> showRecoveryProfileDialog());
         view.findViewById(R.id.btnChangeAdminPin).setOnClickListener(v -> showChangePinDialog());
         view.findViewById(R.id.btnLockNowSettings).setOnClickListener(v -> activity.lockAdminNow());
 
@@ -96,6 +118,72 @@ public class AdminControlFragment extends Fragment implements AdminRefreshable {
         view.findViewById(R.id.rowCheckAdminUpdate).setOnClickListener(v -> activity.checkAdminUpdate(false));
 
         refreshData();
+    }
+
+    private void showRecoveryProfileDialog() {
+        View dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_admin_recovery_setup, null);
+        TextInputLayout tilGmail = dialogView.findViewById(R.id.tilRecGmail);
+        TextInputLayout tilMobile = dialogView.findViewById(R.id.tilRecMobile);
+        TextInputEditText etGmail = dialogView.findViewById(R.id.etRecGmail);
+        TextInputEditText etMobile = dialogView.findViewById(R.id.etRecMobile);
+        activeDialogGmailInput = etGmail;
+
+        if (!AdminPrefs.getAdminGmail(requireContext()).isEmpty()) {
+            etGmail.setText(AdminPrefs.getAdminGmail(requireContext()));
+        }
+        if (!AdminPrefs.getAdminMobile(requireContext()).isEmpty()) {
+            etMobile.setText(AdminPrefs.getAdminMobile(requireContext()));
+        }
+
+        dialogView.findViewById(R.id.btnPickAdminDeviceGmail).setOnClickListener(v -> {
+            Intent pickerIntent;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                pickerIntent = AccountManager.newChooseAccountIntent(
+                        null, null, new String[]{"com.google"}, null, null, null, null);
+            } else {
+                pickerIntent = AccountManager.newChooseAccountIntent(
+                        null, null, new String[]{"com.google"}, false, null, null, null, null);
+            }
+            try {
+                gmailPickerLauncher.launch(pickerIntent);
+            } catch (Exception e) {
+                Toast.makeText(requireContext(),
+                        "Type your valid @gmail.com address below", Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        AlertDialog dialog = new AlertDialog.Builder(requireContext())
+                .setTitle("Owner Gmail & Mobile Recovery")
+                .setView(dialogView)
+                .setNegativeButton("Cancel", (d, w) -> activeDialogGmailInput = null)
+                .setPositiveButton("Save Recovery Info", null)
+                .create();
+
+        dialog.setOnDismissListener(d -> activeDialogGmailInput = null);
+        dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            tilGmail.setError(null);
+            tilMobile.setError(null);
+
+            String gmail = AuthValidator.normalizeEmail(
+                    etGmail.getText() != null ? etGmail.getText().toString() : "");
+            String mobile = AuthValidator.normalizeIndianMobile(
+                    etMobile.getText() != null ? etMobile.getText().toString() : "");
+
+            if (!AuthValidator.isValidGmail(gmail)) {
+                tilGmail.setError("Enter a valid @gmail.com address");
+                return;
+            }
+            if (!AuthValidator.isValidIndianMobile(mobile)) {
+                tilMobile.setError("Enter a valid 10-digit Indian mobile number");
+                return;
+            }
+
+            AdminPrefs.saveRecoveryProfile(requireContext(), gmail, mobile);
+            refreshData();
+            Toast.makeText(requireContext(), "✅ Owner Gmail linked for Forgot PIN!", Toast.LENGTH_SHORT).show();
+            dialog.dismiss();
+        }));
+        dialog.show();
     }
 
     private void showChangePinDialog() {
@@ -182,8 +270,20 @@ public class AdminControlFragment extends Fragment implements AdminRefreshable {
 
     @Override
     public void refreshData() {
-        if (!isAdded() || tvRepoValue == null) return;
-        tvRepoValue.setText(AdminPrefs.getGithubRepo(requireContext())
-                + " (" + AdminPrefs.getGithubBranch(requireContext()) + ")");
+        if (!isAdded()) return;
+        if (tvRepoValue != null) {
+            tvRepoValue.setText(AdminPrefs.getGithubRepo(requireContext())
+                    + " (" + AdminPrefs.getGithubBranch(requireContext()) + ")");
+        }
+        if (tvRecoveryValue != null) {
+            if (AdminPrefs.hasRecoveryProfile(requireContext())) {
+                tvRecoveryValue.setText(AdminPrefs.getAdminGmail(requireContext())
+                        + " • +91 " + AdminPrefs.getAdminMobile(requireContext()));
+                tvRecoveryValue.setTextColor(ContextCompat.getColor(requireContext(), R.color.green_active));
+            } else {
+                tvRecoveryValue.setText("⚠️ Not linked yet — Tap to add @gmail.com for Forgot PIN");
+                tvRecoveryValue.setTextColor(ContextCompat.getColor(requireContext(), R.color.yolk_deep));
+            }
+        }
     }
 }

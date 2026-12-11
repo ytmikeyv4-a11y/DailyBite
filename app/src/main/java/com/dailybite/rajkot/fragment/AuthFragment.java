@@ -27,7 +27,7 @@ import com.dailybite.rajkot.MainActivity;
 import com.dailybite.rajkot.R;
 import com.dailybite.rajkot.db.DailyBiteDbHelper;
 import com.dailybite.rajkot.model.UserRecord;
-import com.dailybite.rajkot.util.AuthValidator;
+import com.dailybite.shared.util.AuthValidator;
 import com.dailybite.rajkot.util.OtpNotificationHelper;
 import com.dailybite.rajkot.util.SettingsPrefs;
 import com.google.android.material.textfield.TextInputEditText;
