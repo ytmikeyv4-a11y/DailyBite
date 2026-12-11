@@ -109,15 +109,6 @@ public final class AdminNotificationHelper {
         return postHeadsUp(context, title, shortBody, shortBody + "\nTap to view all records in DailyBite Admin.");
     }
 
-    public static boolean notifyResetOtp(Context context, String otp, String maskedGmail) {
-        String title = "DailyBite Admin • PIN Reset OTP";
-        String shortBody = "Your Admin PIN reset OTP is " + otp + " (valid for 5 mins)";
-        String bigBody = "Your DailyBite Admin recovery OTP is " + otp
-                + ".\nAccount: " + maskedGmail
-                + "\nEnter this 6-digit code in DailyBite Admin to set a new PIN. Valid for 5 minutes.";
-        return postHeadsUp(context, title, shortBody, bigBody);
-    }
-
     private static boolean postHeadsUp(Context context, String title, String shortBody, String bigBody) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
                 && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)

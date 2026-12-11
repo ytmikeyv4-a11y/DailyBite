@@ -54,7 +54,7 @@ public class AdminMainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (!AdminPinActivity.sessionUnlocked) {
+        if (!AdminPinActivity.sessionUnlocked || !AdminPrefs.hasOwnerAccount(this)) {
             startActivity(new Intent(this, AdminPinActivity.class));
             finish();
             return;
@@ -133,7 +133,7 @@ public class AdminMainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (!AdminPinActivity.sessionUnlocked) {
+        if (!AdminPinActivity.sessionUnlocked || !AdminPrefs.hasOwnerAccount(this)) {
             lockAdminNow();
             return;
         }

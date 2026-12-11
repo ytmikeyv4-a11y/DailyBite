@@ -15,8 +15,9 @@ import java.security.MessageDigest;
 public final class AdminPrefs {
 
     private static final String PREF_NAME = "dailybite_admin_prefs";
-    private static final String KEY_PIN_HASH = "admin_pin_hash";
-    private static final String KEY_CUSTOM_PIN_SET = "admin_custom_pin_set";
+    private static final String KEY_OWNER_GMAIL = "admin_owner_gmail";
+    private static final String KEY_OWNER_PASS_HASH = "admin_owner_pass_hash";
+    private static final String KEY_MAILER_SCRIPT_URL = "admin_mailer_script_url";
     private static final String KEY_STORE_OPEN = "admin_store_open";
     private static final String KEY_CLOSED_MSG = "admin_closed_msg";
     private static final String KEY_STORE_UPDATED_AT = "admin_store_updated_at";
@@ -24,10 +25,7 @@ public final class AdminPrefs {
     private static final String KEY_LAST_SYNC_SEC = "admin_last_sync_sec";
     private static final String KEY_GH_REPO = "admin_gh_repo";
     private static final String KEY_GH_BRANCH = "admin_gh_branch";
-    private static final String KEY_ADMIN_GMAIL = "admin_recovery_gmail";
-    private static final String KEY_ADMIN_MOBILE = "admin_recovery_mobile";
 
-    public static final String DEFAULT_PIN = "2026";
     public static final String DEFAULT_GITHUB_REPO = "ytmikeyv4-a11y/DailyBite";
     public static final String DEFAULT_GITHUB_BRANCH = "main";
 
@@ -37,60 +35,62 @@ public final class AdminPrefs {
         return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
     }
 
-    public static boolean hasCustomPin(Context context) {
-        return prefs(context).getBoolean(KEY_CUSTOM_PIN_SET, false);
+    public static boolean hasOwnerAccount(Context context) {
+        return AuthValidator.isValidGmail(getOwnerGmail(context))
+                && !prefs(context).getString(KEY_OWNER_PASS_HASH, "").isEmpty();
     }
 
-    public static boolean verifyPin(Context context, String rawPin) {
-        if (rawPin == null) return false;
-        String stored = prefs(context).getString(KEY_PIN_HASH, "");
-        if (stored.isEmpty()) {
-            return DEFAULT_PIN.equals(rawPin.trim());
-        }
-        return stored.equals(hashPin(rawPin.trim()));
+    public static String getOwnerGmail(Context context) {
+        return prefs(context).getString(KEY_OWNER_GMAIL, "");
     }
 
-    public static void updatePin(Context context, String newPin) {
-        prefs(context).edit()
-                .putString(KEY_PIN_HASH, hashPin(newPin.trim()))
-                .putBoolean(KEY_CUSTOM_PIN_SET, true)
-                .apply();
-    }
-
-    public static String getAdminGmail(Context context) {
-        return prefs(context).getString(KEY_ADMIN_GMAIL, "");
-    }
-
-    public static String getAdminMobile(Context context) {
-        return prefs(context).getString(KEY_ADMIN_MOBILE, "");
-    }
-
-    public static boolean hasRecoveryProfile(Context context) {
-        return AuthValidator.isValidGmail(getAdminGmail(context))
-                && AuthValidator.isValidIndianMobile(getAdminMobile(context));
-    }
-
-    public static void saveRecoveryProfile(Context context, String rawGmail, String rawMobile) {
-        String gmail = AuthValidator.normalizeEmail(rawGmail);
-        String mobile = AuthValidator.normalizeIndianMobile(rawMobile);
-        prefs(context).edit()
-                .putString(KEY_ADMIN_GMAIL, gmail)
-                .putString(KEY_ADMIN_MOBILE, mobile)
-                .apply();
-    }
-
-    public static boolean matchesRecoveryProfile(Context context, String rawGmail, String rawMobile) {
-        if (!hasRecoveryProfile(context)) return false;
-        String gmail = AuthValidator.normalizeEmail(rawGmail);
-        String mobile = AuthValidator.normalizeIndianMobile(rawMobile);
-        return getAdminGmail(context).equals(gmail) && getAdminMobile(context).equals(mobile);
-    }
-
-    public static String getMaskedGmail(Context context) {
-        String gmail = getAdminGmail(context);
+    public static String getMaskedOwnerGmail(Context context) {
+        String gmail = getOwnerGmail(context);
         int at = gmail.indexOf('@');
         if (at <= 1) return gmail;
         return gmail.charAt(0) + "***" + gmail.substring(at);
+    }
+
+    public static void setupOwnerAccount(Context context, String rawGmail, String rawPassword) {
+        String gmail = AuthValidator.normalizeEmail(rawGmail);
+        prefs(context).edit()
+                .putString(KEY_OWNER_GMAIL, gmail)
+                .putString(KEY_OWNER_PASS_HASH, hashSecret(rawPassword))
+                .apply();
+    }
+
+    public static boolean verifyOwnerLogin(Context context, String rawGmail, String rawPassword) {
+        if (!hasOwnerAccount(context) || rawPassword == null) return false;
+        String gmail = AuthValidator.normalizeEmail(rawGmail);
+        String storedHash = prefs(context).getString(KEY_OWNER_PASS_HASH, "");
+        return getOwnerGmail(context).equals(gmail)
+                && storedHash.equals(hashSecret(rawPassword));
+    }
+
+    public static boolean verifyPassword(Context context, String rawPassword) {
+        if (rawPassword == null) return false;
+        String storedHash = prefs(context).getString(KEY_OWNER_PASS_HASH, "");
+        return !storedHash.isEmpty() && storedHash.equals(hashSecret(rawPassword));
+    }
+
+    public static void updateOwnerPassword(Context context, String newPassword) {
+        prefs(context).edit()
+                .putString(KEY_OWNER_PASS_HASH, hashSecret(newPassword))
+                .apply();
+    }
+
+    public static String getMailerScriptUrl(Context context) {
+        return prefs(context).getString(KEY_MAILER_SCRIPT_URL, "");
+    }
+
+    public static boolean hasMailerScriptUrl(Context context) {
+        return EmailOtpSender.isValidScriptUrl(getMailerScriptUrl(context));
+    }
+
+    public static void setMailerScriptUrl(Context context, String url) {
+        prefs(context).edit()
+                .putString(KEY_MAILER_SCRIPT_URL, url != null ? url.trim() : "")
+                .apply();
     }
 
     public static boolean isStoreOpen(Context context) {
@@ -161,17 +161,17 @@ public final class AdminPrefs {
         return "https://github.com/" + getGithubRepo(context) + "/releases";
     }
 
-    private static String hashPin(String pin) {
+    private static String hashSecret(String secret) {
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-256");
-            byte[] bytes = md.digest(("DB_ADMIN_SALT:" + pin).getBytes(StandardCharsets.UTF_8));
+            byte[] bytes = md.digest(("DB_ADMIN_SALT:" + secret).getBytes(StandardCharsets.UTF_8));
             StringBuilder sb = new StringBuilder();
             for (byte b : bytes) {
                 sb.append(String.format("%02x", b));
             }
             return sb.toString();
         } catch (Exception e) {
-            return pin;
+            return secret;
         }
     }
 }

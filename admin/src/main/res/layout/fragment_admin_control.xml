@@ -67,7 +67,7 @@
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- 2. Owner PIN Lock Card -->
+        <!-- 2. Owner Account, Gmail Mailer & Password Lock Card -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -86,19 +86,34 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:letterSpacing="0.08"
-                    android:text="OWNER GMAIL &amp; PIN LOCK"
+                    android:text="OWNER GMAIL &amp; EMAIL OTP SECURITY"
                     android:textColor="@color/yolk_deep"
                     android:textSize="11sp"
                     android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvAdminOwnerAccountValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Owner: owner@gmail.com"
+                    android:textColor="@color/ink"
+                    android:textSize="13.5sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="10dp"
+                    android:background="#15000000" />
 
                 <LinearLayout
                     android:id="@+id/rowAdminRecoveryGmail"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingVertical="6dp">
+                    android:paddingVertical="8dp">
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -109,7 +124,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="📧  Owner Recovery Gmail &amp; Mobile"
+                            android:text="📧  Gmail Inbox OTP Mailer (Google Script)"
                             android:textColor="@color/ink"
                             android:textSize="14sp"
                             android:textStyle="bold" />
@@ -119,7 +134,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="Not linked yet — Tap to add @gmail.com for Forgot PIN"
+                            android:text="⚠️ Not configured — Tap to connect free script.google.com mailer"
                             android:textColor="@color/yolk_deep"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -127,7 +142,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Set"
+                        android:text="Setup"
                         android:textColor="@color/yolk_deep"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -143,7 +158,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:paddingVertical="8dp"
-                    android:text="🔑  Change Secret Admin PIN"
+                    android:text="🔑  Change Admin Password"
                     android:textColor="@color/ink"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -158,7 +173,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:paddingVertical="8dp"
-                    android:text="🔒  Lock Admin Console Now"
+                    android:text="🔒  Sign Out &amp; Lock Admin Console"
                     android:textColor="@color/badge_red"
                     android:textSize="14sp"
                     android:textStyle="bold" />

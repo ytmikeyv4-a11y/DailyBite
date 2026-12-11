@@ -14,15 +14,15 @@
         android:padding="24dp">
 
         <ImageView
-            android:layout_width="96dp"
-            android:layout_height="96dp"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
             android:contentDescription="DailyBite Admin Logo"
             android:src="@drawable/ic_brand_logo" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="12dp"
             android:background="@drawable/bg_pill_yolk"
             android:paddingHorizontal="14dp"
             android:paddingVertical="4dp"
@@ -32,28 +32,30 @@
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/tvAdminAuthHeading"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="10dp"
             android:fontFamily="serif"
-            android:text="DailyBite Admin"
+            android:text="DailyBite Admin Sign In"
             android:textColor="@color/white"
-            android:textSize="30sp"
+            android:textSize="27sp"
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/tvAdminAuthSubheading"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:gravity="center"
-            android:text="Enter your private Admin PIN to view live Rajkot orders &amp; kitchen controls"
+            android:text="Sign in with your verified Owner Gmail ID and Password"
             android:textColor="#BBFFFFFF"
             android:textSize="13sp" />
 
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="20dp"
             app:cardBackgroundColor="@color/white"
             app:cardCornerRadius="18dp"
             app:cardElevation="6dp">
@@ -64,37 +66,75 @@
                 android:orientation="vertical"
                 android:padding="20dp">
 
+                <!-- Shown ONLY during 1-time Owner Account setup -->
+                <TextView
+                    android:id="@+id/btnAdminPickDeviceGmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_btn_outline_yolk"
+                    android:gravity="center"
+                    android:text="📧  Pick Valid Gmail from Phone"
+                    android:textColor="@color/ink"
+                    android:textSize="13.5sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
                 <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/tilAdminPin"
+                    android:id="@+id/tilAdminEmail"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Enter Admin Security PIN"
+                    android:hint="Valid Owner Gmail (@gmail.com)"
+                    app:boxStrokeColor="@color/ink">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etAdminEmail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textEmailAddress"
+                        android:textColor="@color/ink"
+                        android:textSize="15sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilAdminPassword"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:hint="Admin Password (min 6 characters)"
                     app:boxStrokeColor="@color/ink"
                     app:endIconMode="password_toggle">
 
                     <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etAdminPin"
+                        android:id="@+id/etAdminPassword"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="numberPassword"
-                        android:maxLength="8"
+                        android:inputType="textPassword"
                         android:textColor="@color/ink"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
+                        android:textSize="15sp" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <TextView
-                    android:id="@+id/btnUnlockAdmin"
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilAdminConfirmPassword"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="16dp"
-                    android:background="@drawable/bg_pill_ink"
-                    android:gravity="center"
-                    android:text="🔓  Unlock Admin Console"
-                    android:textColor="@color/yolk"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:hint="Confirm Admin Password"
+                    android:visibility="gone"
+                    app:boxStrokeColor="@color/ink"
+                    app:endIconMode="password_toggle">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etAdminConfirmPassword"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPassword"
+                        android:textColor="@color/ink"
+                        android:textSize="15sp" />
+                </com.google.android.material.textfield.TextInputLayout>
 
                 <TextView
                     android:id="@+id/btnAdminForgotPin"
@@ -103,18 +143,29 @@
                     android:layout_gravity="end"
                     android:layout_marginTop="10dp"
                     android:paddingVertical="4dp"
-                    android:text="Forgot PIN / Password?"
+                    android:text="Forgot Password? (Send OTP to Mail)"
                     android:textColor="@color/yolk_deep"
                     android:textSize="13.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnUnlockAdmin"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_pill_ink"
+                    android:gravity="center"
+                    android:text="🔓  Sign In to Admin Console"
+                    android:textColor="@color/yolk"
+                    android:textSize="15sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tvDefaultPinHint"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="10dp"
                     android:gravity="center"
-                    android:text="Initial PIN: 2026 (Bind Gmail &amp; change PIN inside Admin tab)"
                     android:textColor="@color/muted"
                     android:textSize="12sp" />
             </LinearLayout>

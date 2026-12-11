@@ -10,7 +10,7 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- Step 1: Verify Registered Owner Gmail + Mobile -->
+        <!-- Step 1: Verify Registered Owner Gmail -->
         <LinearLayout
             android:id="@+id/llAdmForgotStep1"
             android:layout_width="match_parent"
@@ -20,7 +20,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Verify your linked Owner Gmail and 10-digit Mobile Number. DailyBite Admin will send a 6-digit OTP to your notification bar."
+                android:text="Enter your registered Owner @gmail.com address. DailyBite Admin will send a 6-digit OTP email directly to your Gmail Inbox."
                 android:textColor="@color/ink_soft"
                 android:textSize="13sp" />
 
@@ -41,27 +41,19 @@
                     android:textSize="14.5sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilAdmForgotMobile"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
+            <TextView
+                android:id="@+id/btnConfigureMailerFromForgot"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:hint="Registered 10-Digit Mobile"
-                app:prefixText="+91 ">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etAdmForgotMobile"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="phone"
-                    android:maxLength="15"
-                    android:textColor="@color/ink"
-                    android:textSize="14.5sp" />
-            </com.google.android.material.textfield.TextInputLayout>
+                android:paddingVertical="4dp"
+                android:text="⚙️ Setup / Edit Google Mailer Web App URL"
+                android:textColor="@color/yolk_deep"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Step 2: Enter 6-Digit OTP + New PIN -->
+        <!-- Step 2: Enter 6-Digit Email OTP + New Password -->
         <LinearLayout
             android:id="@+id/llAdmForgotStep2"
             android:layout_width="match_parent"
@@ -73,7 +65,7 @@
                 android:id="@+id/tvAdmOtpInfo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="🔔 DailyBite Admin sent a 6-digit OTP to your notification bar (valid 5 mins)."
+                android:text="📧 6-digit OTP sent to your Gmail Inbox (valid 5 mins). Enter it below:"
                 android:textColor="@color/green_active"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -84,7 +76,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:hint="6-Digit Verification OTP">
+                android:hint="6-Digit Email OTP">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etAdmResetOtp"
@@ -98,63 +90,50 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilAdmResetNewPin"
+                android:id="@+id/tilAdmResetNewPass"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:hint="New Admin PIN (4 to 8 digits)"
+                android:hint="New Admin Password (min 6 chars)"
                 app:endIconMode="password_toggle">
 
                 <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etAdmResetNewPin"
+                    android:id="@+id/etAdmResetNewPass"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="numberPassword"
-                    android:maxLength="8"
+                    android:inputType="textPassword"
                     android:textColor="@color/ink"
                     android:textSize="14.5sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilAdmResetConfirmPin"
+                android:id="@+id/tilAdmResetConfirmPass"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:hint="Confirm New Admin PIN"
+                android:hint="Confirm New Admin Password"
                 app:endIconMode="password_toggle">
 
                 <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etAdmResetConfirmPin"
+                    android:id="@+id/etAdmResetConfirmPass"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="numberPassword"
-                    android:maxLength="8"
+                    android:inputType="textPassword"
                     android:textColor="@color/ink"
                     android:textSize="14.5sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
-                android:id="@+id/btnAdmResendNotifOtp"
+                android:id="@+id/btnAdmResendMailOtp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:paddingVertical="4dp"
-                android:text="🔔 Resend Notification Bar OTP"
+                android:text="🔄 Resend OTP to Gmail Inbox"
                 android:textColor="@color/yolk_deep"
                 android:textSize="13sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/btnAdmBackupWaOtp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:paddingVertical="4dp"
-                android:text="💬 Backup: Send OTP via WhatsApp"
-                android:textColor="@color/ink_soft"
-                android:textSize="12.5sp"
                 android:textStyle="bold" />
         </LinearLayout>
     </LinearLayout>
