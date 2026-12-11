@@ -11,7 +11,7 @@
         android:orientation="vertical"
         android:padding="14dp">
 
-        <!-- 1. Kitchen Open / Temporarily Out of Service Master Switch -->
+        <!-- 1. Kitchen Open / Temporarily Out of Service Master Control -->
         <androidx.cardview.widget.CardView
             android:id="@+id/cardKitchenControl"
             android:layout_width="match_parent"
@@ -26,46 +26,47 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    android:letterSpacing="0.08"
+                    android:text="STORE AVAILABILITY"
+                    android:textColor="@color/yolk"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
 
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                <TextView
+                    android:id="@+id/tvKitchenStatusTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="🟢 Kitchen is OPEN (Auto-Accepting Orders)"
+                    android:textColor="@color/white"
+                    android:textSize="16.5sp"
+                    android:textStyle="bold" />
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:letterSpacing="0.08"
-                            android:text="STORE AVAILABILITY"
-                            android:textColor="@color/yolk"
-                            android:textSize="11sp"
-                            android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/tvKitchenStatusSub"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Customers can place orders &amp; tiffins right now."
+                    android:textColor="#BBFFFFFF"
+                    android:textSize="12sp" />
 
-                        <TextView
-                            android:id="@+id/tvKitchenStatusTitle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="🟢 Kitchen is OPEN (Auto-Accepting)"
-                            android:textColor="@color/white"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
+                <TextView
+                    android:id="@+id/btnToggleOutOfService"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_btn_danger"
+                    android:gravity="center"
+                    android:text="🚫  Temporarily Out of Service (Close Kitchen)"
+                    android:textColor="@color/badge_red"
+                    android:textSize="13.5sp"
+                    android:textStyle="bold" />
 
-                    <androidx.appcompat.widget.SwitchCompat
-                        android:id="@+id/swKitchenOpen"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:checked="true" />
-                </LinearLayout>
-
-                <!-- Shown when Closed or customizing Out of Service message -->
+                <!-- Shown when Closed to customize or pick Out of Service message -->
                 <LinearLayout
                     android:id="@+id/llClosedNoticeBox"
                     android:layout_width="match_parent"
@@ -140,10 +141,10 @@
                         android:layout_width="match_parent"
                         android:layout_height="38dp"
                         android:layout_marginTop="10dp"
-                        android:background="@drawable/bg_pill_yolk"
+                        android:background="@drawable/bg_btn_outline_yolk"
                         android:gravity="center"
-                        android:text="📡  Update Live Status on Customer Apps"
-                        android:textColor="@color/ink"
+                        android:text="📡  Update Closed Notice Message"
+                        android:textColor="@color/yolk"
                         android:textSize="13sp"
                         android:textStyle="bold" />
                 </LinearLayout>

@@ -49,7 +49,9 @@ public final class AppUpdateHelper {
                                       boolean hideSourceDetails) {
         EXECUTOR.execute(() -> {
             try {
-                String body = httpGetString(versionJsonUrl);
+                String cacheBustUrl = versionJsonUrl + (versionJsonUrl.contains("?") ? "&" : "?")
+                        + "t=" + System.currentTimeMillis();
+                String body = httpGetString(cacheBustUrl);
                 JSONObject json = new JSONObject(body);
                 long remoteCode = json.optLong("versionCode", 1);
                 String remoteName = json.optString("versionName", "1.0");
@@ -194,6 +196,7 @@ public final class AppUpdateHelper {
             conn.setConnectTimeout(6000);
             conn.setReadTimeout(8000);
             conn.setUseCaches(false);
+            conn.setRequestProperty("Cache-Control", "no-cache");
             if (conn.getResponseCode() != 200) {
                 throw new IllegalStateException("HTTP " + conn.getResponseCode());
             }

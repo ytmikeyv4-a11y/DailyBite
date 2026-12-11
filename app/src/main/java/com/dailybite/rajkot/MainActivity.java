@@ -33,6 +33,7 @@ import java.util.concurrent.Executors;
 public class MainActivity extends AppCompatActivity {
 
     private final ExecutorService cloudExecutor = Executors.newCachedThreadPool();
+    private long lastCloudPollMs = 0L;
     private DailyBiteDbHelper dbHelper;
     private TextView tvTopCartBadge;
     private TextView tvStoreClosedBanner;
@@ -80,6 +81,7 @@ public class MainActivity extends AppCompatActivity {
                     .beginTransaction()
                     .replace(R.id.fragmentContainer, selected)
                     .commit();
+            refreshCloudStateThrottled();
             return true;
         });
 
@@ -121,7 +123,15 @@ public class MainActivity extends AppCompatActivity {
         refreshCloudStateAsync();
     }
 
+    public void refreshCloudStateThrottled() {
+        long now = System.currentTimeMillis();
+        if (now - lastCloudPollMs >= 3000L) {
+            refreshCloudStateAsync();
+        }
+    }
+
     public void refreshCloudStateAsync() {
+        lastCloudPollMs = System.currentTimeMillis();
         cloudExecutor.execute(() -> {
             CloudStoreStatus liveStatus = DailyBiteCloudClient.fetchLatestStoreStatus();
             if (liveStatus != null) {

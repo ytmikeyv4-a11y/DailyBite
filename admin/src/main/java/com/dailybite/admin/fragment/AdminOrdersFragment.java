@@ -14,7 +14,6 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.widget.SwitchCompat;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -24,10 +23,9 @@ import com.dailybite.admin.AdminMainActivity;
 import com.dailybite.admin.R;
 import com.dailybite.admin.adapter.AdminOrderAdapter;
 import com.dailybite.admin.db.AdminDbHelper;
-import com.dailybite.admin.service.AdminLiveService;
 import com.dailybite.admin.util.AdminPrefs;
+import com.dailybite.admin.util.AdminStoreStatusHelper;
 import com.dailybite.shared.model.CloudStatusUpdate;
-import com.dailybite.shared.model.CloudStoreStatus;
 import com.dailybite.shared.net.DailyBiteCloudClient;
 import com.google.android.material.chip.ChipGroup;
 
@@ -38,8 +36,8 @@ public class AdminOrdersFragment extends Fragment implements AdminRefreshable {
 
     private AdminDbHelper dbHelper;
     private AdminOrderAdapter adapter;
-    private SwitchCompat swKitchenOpen;
-    private TextView tvKitchenTitle, tvTotalOrders, tvActiveOrders, tvSales, tvEmpty;
+    private TextView tvKitchenTitle, tvKitchenSub, btnToggleOutOfService;
+    private TextView tvTotalOrders, tvActiveOrders, tvSales, tvEmpty;
     private View llClosedNoticeBox;
     private EditText etClosedNotice, etSearch;
 
@@ -60,8 +58,9 @@ public class AdminOrdersFragment extends Fragment implements AdminRefreshable {
         AdminMainActivity activity = (AdminMainActivity) requireActivity();
         dbHelper = activity.getDbHelper();
 
-        swKitchenOpen = view.findViewById(R.id.swKitchenOpen);
         tvKitchenTitle = view.findViewById(R.id.tvKitchenStatusTitle);
+        tvKitchenSub = view.findViewById(R.id.tvKitchenStatusSub);
+        btnToggleOutOfService = view.findViewById(R.id.btnToggleOutOfService);
         llClosedNoticeBox = view.findViewById(R.id.llClosedNoticeBox);
         etClosedNotice = view.findViewById(R.id.etClosedNotice);
         tvTotalOrders = view.findViewById(R.id.tvStatTotalOrders);
@@ -91,14 +90,14 @@ public class AdminOrdersFragment extends Fragment implements AdminRefreshable {
         });
         rv.setAdapter(adapter);
 
-        boolean initialOpen = AdminPrefs.isStoreOpen(requireContext());
         etClosedNotice.setText(AdminPrefs.getClosedMessage(requireContext()));
-        swKitchenOpen.setChecked(initialOpen);
-        applyKitchenUi(initialOpen);
+        applyKitchenUi(AdminPrefs.isStoreOpen(requireContext()));
 
-        swKitchenOpen.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            applyKitchenUi(isChecked);
-            pushKitchenStatus(isChecked, activity);
+        btnToggleOutOfService.setOnClickListener(v -> {
+            boolean nextOpen = !AdminPrefs.isStoreOpen(requireContext());
+            applyKitchenUi(nextOpen);
+            String msg = etClosedNotice.getText() != null ? etClosedNotice.getText().toString() : "";
+            AdminStoreStatusHelper.updateAndBroadcast(requireActivity(), nextOpen, msg, this::refreshData);
         });
 
         view.findViewById(R.id.chipPresetClosed1).setOnClickListener(v ->
@@ -108,8 +107,10 @@ public class AdminOrdersFragment extends Fragment implements AdminRefreshable {
         view.findViewById(R.id.chipPresetClosed3).setOnClickListener(v ->
                 etClosedNotice.setText("Kitchen closed for today. Opens tomorrow at 7:30 AM!"));
 
-        view.findViewById(R.id.btnBroadcastStoreStatus).setOnClickListener(v ->
-                pushKitchenStatus(swKitchenOpen.isChecked(), activity));
+        view.findViewById(R.id.btnBroadcastStoreStatus).setOnClickListener(v -> {
+            String msg = etClosedNotice.getText() != null ? etClosedNotice.getText().toString() : "";
+            AdminStoreStatusHelper.updateAndBroadcast(requireActivity(), false, msg, this::refreshData);
+        });
 
         etSearch.addTextChangedListener(new TextWatcher() {
             @Override
@@ -139,49 +140,28 @@ public class AdminOrdersFragment extends Fragment implements AdminRefreshable {
 
     private void applyKitchenUi(boolean open) {
         if (open) {
-            tvKitchenTitle.setText("🟢 Kitchen is OPEN (Auto-Accepting)");
+            tvKitchenTitle.setText("🟢 Kitchen is OPEN (Auto-Accepting Orders)");
             tvKitchenTitle.setTextColor(ContextCompat.getColor(requireContext(), R.color.white));
+            tvKitchenSub.setText("Customers can place orders & monthly tiffins right now.");
+            btnToggleOutOfService.setBackgroundResource(R.drawable.bg_btn_danger);
+            btnToggleOutOfService.setText("🚫  Temporarily Out of Service (Close Kitchen)");
+            btnToggleOutOfService.setTextColor(ContextCompat.getColor(requireContext(), R.color.badge_red));
             llClosedNoticeBox.setVisibility(View.GONE);
         } else {
-            tvKitchenTitle.setText("🔴 CLOSED (Out of Service Banner ON)");
+            tvKitchenTitle.setText("🔴 CLOSED — Temporarily Out of Service ON");
             tvKitchenTitle.setTextColor(ContextCompat.getColor(requireContext(), R.color.yolk));
+            tvKitchenSub.setText("Customer apps show Out of Service & checkout is blocked.");
+            btnToggleOutOfService.setBackgroundResource(R.drawable.bg_pill_yolk);
+            btnToggleOutOfService.setText("🟢  Re-Open Kitchen (Accept Orders)");
+            btnToggleOutOfService.setTextColor(ContextCompat.getColor(requireContext(), R.color.ink));
             llClosedNoticeBox.setVisibility(View.VISIBLE);
         }
-    }
-
-    private void pushKitchenStatus(boolean open, AdminMainActivity activity) {
-        String customMsg = etClosedNotice.getText() != null ? etClosedNotice.getText().toString().trim() : "";
-        if (customMsg.isEmpty()) customMsg = CloudStoreStatus.DEFAULT_CLOSED_MSG;
-        long now = System.currentTimeMillis();
-        AdminPrefs.saveStoreState(requireContext(), open, customMsg, now);
-        activity.refreshLiveBanner();
-        if (AdminPrefs.isLiveAlertsEnabled(requireContext())) {
-            AdminLiveService.startOrUpdate(requireContext());
-        }
-        String finalMsg = customMsg;
-        Executors.newSingleThreadExecutor().execute(() -> {
-            boolean ok = DailyBiteCloudClient.publishStoreStatus(new CloudStoreStatus(open, finalMsg, now));
-            if (isAdded()) {
-                activity.runOnUiThread(() -> {
-                    if (!isAdded()) return;
-                    if (ok) {
-                        Toast.makeText(requireContext(),
-                                open ? "🟢 Kitchen OPEN synced to all Customer apps!"
-                                        : "🚫 Out of Service banner live on all Customer apps!",
-                                Toast.LENGTH_SHORT).show();
-                    } else {
-                        Toast.makeText(requireContext(),
-                                "Saved locally; check internet to broadcast to customers.",
-                                Toast.LENGTH_SHORT).show();
-                    }
-                });
-            }
-        });
     }
 
     @Override
     public void refreshData() {
         if (!isAdded() || dbHelper == null) return;
+        applyKitchenUi(AdminPrefs.isStoreOpen(requireContext()));
         AdminDbHelper.AdminStats stats = dbHelper.getStats();
         tvTotalOrders.setText(String.valueOf(stats.totalOrders));
         tvActiveOrders.setText(String.valueOf(stats.preparingOrders + stats.outForDeliveryOrders));

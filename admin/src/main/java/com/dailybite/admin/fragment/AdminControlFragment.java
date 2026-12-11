@@ -25,6 +25,7 @@ import com.dailybite.admin.service.AdminLiveService;
 import com.dailybite.admin.util.AdminMailerDialog;
 import com.dailybite.admin.util.AdminNotificationHelper;
 import com.dailybite.admin.util.AdminPrefs;
+import com.dailybite.admin.util.AdminStoreStatusHelper;
 import com.dailybite.shared.model.CloudOrderEvent;
 
 import java.text.SimpleDateFormat;
@@ -34,6 +35,7 @@ import java.util.Locale;
 public class AdminControlFragment extends Fragment implements AdminRefreshable {
 
     private TextView tvRepoValue, tvRecoveryValue, tvOwnerAccountValue;
+    private TextView tvCtrlKitchenState, btnCtrlToggleOutOfService;
 
     @Nullable
     @Override
@@ -51,6 +53,18 @@ public class AdminControlFragment extends Fragment implements AdminRefreshable {
         tvRepoValue = view.findViewById(R.id.tvAdminGithubRepoValue);
         tvRecoveryValue = view.findViewById(R.id.tvAdminRecoveryValue);
         tvOwnerAccountValue = view.findViewById(R.id.tvAdminOwnerAccountValue);
+        tvCtrlKitchenState = view.findViewById(R.id.tvCtrlKitchenState);
+        btnCtrlToggleOutOfService = view.findViewById(R.id.btnCtrlToggleOutOfService);
+
+        btnCtrlToggleOutOfService.setOnClickListener(v -> {
+            boolean nextOpen = !AdminPrefs.isStoreOpen(requireContext());
+            AdminStoreStatusHelper.updateAndBroadcast(
+                    requireActivity(),
+                    nextOpen,
+                    AdminPrefs.getClosedMessage(requireContext()),
+                    this::refreshData
+            );
+        });
 
         swLive.setChecked(AdminPrefs.isLiveAlertsEnabled(requireContext()));
         swLive.setOnCheckedChangeListener((buttonView, isChecked) -> {
@@ -189,6 +203,22 @@ public class AdminControlFragment extends Fragment implements AdminRefreshable {
     @Override
     public void refreshData() {
         if (!isAdded()) return;
+        if (tvCtrlKitchenState != null && btnCtrlToggleOutOfService != null) {
+            boolean open = AdminPrefs.isStoreOpen(requireContext());
+            if (open) {
+                tvCtrlKitchenState.setText("🟢 Kitchen is OPEN (Accepting Orders)");
+                tvCtrlKitchenState.setTextColor(ContextCompat.getColor(requireContext(), R.color.white));
+                btnCtrlToggleOutOfService.setBackgroundResource(R.drawable.bg_btn_danger);
+                btnCtrlToggleOutOfService.setText("🚫  Temporarily Out of Service (Close Kitchen)");
+                btnCtrlToggleOutOfService.setTextColor(ContextCompat.getColor(requireContext(), R.color.badge_red));
+            } else {
+                tvCtrlKitchenState.setText("🔴 CLOSED — Temporarily Out of Service ON");
+                tvCtrlKitchenState.setTextColor(ContextCompat.getColor(requireContext(), R.color.yolk));
+                btnCtrlToggleOutOfService.setBackgroundResource(R.drawable.bg_pill_yolk);
+                btnCtrlToggleOutOfService.setText("🟢  Re-Open Kitchen (Accept Orders)");
+                btnCtrlToggleOutOfService.setTextColor(ContextCompat.getColor(requireContext(), R.color.ink));
+            }
+        }
         if (tvOwnerAccountValue != null) {
             tvOwnerAccountValue.setText("Owner Gmail: " + AdminPrefs.getOwnerGmail(requireContext()));
         }
