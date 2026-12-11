@@ -48,7 +48,7 @@ public class MenuFragment extends Fragment implements MenuRefreshable {
         TextView btnHeroTiffins = view.findViewById(R.id.btnHeroTiffins);
         btnHeroTiffins.setOnClickListener(v -> activity.switchToTiffinsTab());
 
-        reloadMenu = bindMenuSection(this, activity, view, true);
+        reloadMenu = bindMenuSection(this, activity, view, true, null, null);
     }
 
     @Override
@@ -59,16 +59,19 @@ public class MenuFragment extends Fragment implements MenuRefreshable {
     }
 
     /**
-     * Binds search, category chips, and MenuAdapter RecyclerView on any screen
-     * hosting the menu section (both HomeFragment and MenuFragment).
+     * Binds search, category chips (plus optional synced sticky bar), and MenuAdapter
+     * RecyclerView on any screen hosting the menu section.
      */
     public static Runnable bindMenuSection(
             @NonNull Fragment fragment,
             @NonNull MainActivity activity,
             @NonNull View root,
-            boolean nestedScrollingEnabled) {
+            boolean nestedScrollingEnabled,
+            @Nullable ChipGroup stickyGroup,
+            @Nullable Runnable onStickySelection) {
         DailyBiteDbHelper dbHelper = activity.getDbHelper();
         final String[] state = {"Gujarati Thali", ""};
+        final boolean[] syncing = {false};
 
         RecyclerView rvMenu = root.findViewById(R.id.rvMenu);
         rvMenu.setLayoutManager(new LinearLayoutManager(fragment.requireContext()));
@@ -86,23 +89,33 @@ public class MenuFragment extends Fragment implements MenuRefreshable {
             adapter.setItems(dbHelper.getMenuItems(activeCategory, state[1]));
         };
 
-        ChipGroup chipGroup = root.findViewById(R.id.chipGroupCategories);
-        chipGroup.setOnCheckedStateChangeListener((group, checkedIds) -> {
-            if (checkedIds.isEmpty()) return;
-            int id = checkedIds.get(0);
-            if (id == R.id.chipPunjabi) {
-                state[0] = "Punjabi Thali";
-            } else if (id == R.id.chipSouth) {
-                state[0] = "South Indian Thali";
-            } else if (id == R.id.chipCombos) {
-                state[0] = "Fast Food Combos";
-            } else if (id == R.id.chipChinese) {
-                state[0] = "Chinese";
-            } else {
-                state[0] = "Gujarati Thali";
+        ChipGroup inlineGroup = root.findViewById(R.id.chipGroupCategories);
+        inlineGroup.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            if (syncing[0] || checkedIds.isEmpty()) return;
+            String cat = categoryForChipId(checkedIds.get(0));
+            state[0] = cat;
+            if (stickyGroup != null) {
+                syncing[0] = true;
+                stickyGroup.check(stickyChipIdForCategory(cat));
+                syncing[0] = false;
             }
             reload.run();
         });
+
+        if (stickyGroup != null) {
+            stickyGroup.setOnCheckedStateChangeListener((group, checkedIds) -> {
+                if (syncing[0] || checkedIds.isEmpty()) return;
+                String cat = categoryForChipId(checkedIds.get(0));
+                state[0] = cat;
+                syncing[0] = true;
+                inlineGroup.check(inlineChipIdForCategory(cat));
+                syncing[0] = false;
+                reload.run();
+                if (onStickySelection != null) {
+                    onStickySelection.run();
+                }
+            });
+        }
 
         EditText etSearch = root.findViewById(R.id.etSearchMenu);
         etSearch.addTextChangedListener(new TextWatcher() {
@@ -121,5 +134,38 @@ public class MenuFragment extends Fragment implements MenuRefreshable {
 
         reload.run();
         return reload;
+    }
+
+    private static String categoryForChipId(int id) {
+        if (id == R.id.chipPunjabi || id == R.id.chipStickyPunjabi) {
+            return "Punjabi Thali";
+        } else if (id == R.id.chipSouth || id == R.id.chipStickySouth) {
+            return "South Indian Thali";
+        } else if (id == R.id.chipCombos || id == R.id.chipStickyCombos) {
+            return "Fast Food Combos";
+        } else if (id == R.id.chipChinese || id == R.id.chipStickyChinese) {
+            return "Chinese";
+        }
+        return "Gujarati Thali";
+    }
+
+    private static int inlineChipIdForCategory(String category) {
+        switch (category) {
+            case "Punjabi Thali": return R.id.chipPunjabi;
+            case "South Indian Thali": return R.id.chipSouth;
+            case "Fast Food Combos": return R.id.chipCombos;
+            case "Chinese": return R.id.chipChinese;
+            default: return R.id.chipGujarati;
+        }
+    }
+
+    private static int stickyChipIdForCategory(String category) {
+        switch (category) {
+            case "Punjabi Thali": return R.id.chipStickyPunjabi;
+            case "South Indian Thali": return R.id.chipStickySouth;
+            case "Fast Food Combos": return R.id.chipStickyCombos;
+            case "Chinese": return R.id.chipStickyChinese;
+            default: return R.id.chipStickyGujarati;
+        }
     }
 }

@@ -11,4 +11,8 @@
     <color name="badge_red">#D0021B</color>
     <color name="emoji_bg">#FFF4DB</color>
     <color name="green_active">#1E8E3E</color>
+    <color name="tiffin_emerald">#123B2B</color>
+    <color name="tiffin_burgundy">#431224</color>
+    <color name="mint_soft">#A7F3D0</color>
+    <color name="champagne_gold">#FFE082</color>
 </resources>

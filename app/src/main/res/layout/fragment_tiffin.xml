@@ -9,7 +9,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="18dp">
 
         <TextView
             android:layout_width="wrap_content"
@@ -17,7 +17,7 @@
             android:letterSpacing="0.12"
             android:text="MONTHLY TIFFIN SERVICE • RAJKOT"
             android:textColor="@color/yolk_deep"
-            android:textSize="11sp"
+            android:textSize="12sp"
             android:textStyle="bold" />
 
         <TextView
@@ -27,7 +27,7 @@
             android:fontFamily="serif"
             android:text="Daily Homestyle Meals,\nDelivered Every Month."
             android:textColor="@color/ink"
-            android:textSize="24sp"
+            android:textSize="28sp"
             android:textStyle="bold" />
 
         <TextView
@@ -36,7 +36,7 @@
             android:layout_marginTop="14dp"
             android:text="Select Meal Style:"
             android:textColor="@color/ink_soft"
-            android:textSize="13sp"
+            android:textSize="15sp"
             android:textStyle="bold" />
 
         <RadioGroup
@@ -52,194 +52,229 @@
                 android:layout_height="wrap_content"
                 android:checked="true"
                 android:text="Daily Mix (Gujarati + Punjabi + South)"
-                android:textColor="@color/ink" />
+                android:textColor="@color/ink"
+                android:textSize="15sp" />
 
             <RadioButton
                 android:id="@+id/rbGujarati"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Pure Gujarati Homestyle"
-                android:textColor="@color/ink" />
+                android:textColor="@color/ink"
+                android:textSize="15sp" />
 
             <RadioButton
                 android:id="@+id/rbPunjabi"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Punjabi &amp; North Indian"
-                android:textColor="@color/ink" />
+                android:textColor="@color/ink"
+                android:textSize="15sp" />
         </RadioGroup>
 
-        <!-- Plan 1 -->
+        <!-- Plan 1: Royal Forest Emerald -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="18dp"
-            app:cardElevation="3dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="18dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="serif"
-                    android:text="🍱  Solo Lunch Tiffin"
-                    android:textColor="@color/ink"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="₹2,400 / month  •  26 Days (Lunch Only)"
-                    android:textColor="@color/yolk_deep"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="✓ 4 Soft Rotis + 1 Seasonal Sabji\n✓ Dal / Kadhi + Steamed Rice + Salad\n✓ Free Rajkot Doorstep Delivery at 12:30 PM"
-                    android:textColor="@color/ink_soft"
-                    android:textSize="13sp" />
-
-                <Button
-                    android:id="@+id/btnPlanSolo"
-                    android:layout_width="match_parent"
-                    android:layout_height="46dp"
-                    android:layout_marginTop="12dp"
-                    android:backgroundTint="@color/ink"
-                    android:text="Subscribe Solo Plan"
-                    android:textAllCaps="false"
-                    android:textColor="@color/yolk"
-                    android:textStyle="bold" />
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
-
-        <!-- Plan 2 (Featured) -->
-        <androidx.cardview.widget.CardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            app:cardBackgroundColor="@color/ink"
-            app:cardCornerRadius="18dp"
+            android:layout_marginTop="16dp"
+            app:cardBackgroundColor="@color/tiffin_emerald"
+            app:cardCornerRadius="20dp"
             app:cardElevation="5dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="18dp">
+                android:padding="20dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:background="@drawable/bg_pill_yolk"
-                    android:paddingHorizontal="10dp"
-                    android:paddingVertical="3dp"
-                    android:text="MOST POPULAR"
-                    android:textColor="@color/ink"
-                    android:textSize="10sp"
+                    android:backgroundTint="@color/mint_soft"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="4dp"
+                    android:text="STARTER • LUNCH ONLY"
+                    android:textColor="@color/tiffin_emerald"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="10dp"
                     android:fontFamily="serif"
-                    android:text="👑  Daily Complete Tiffin"
-                    android:textColor="@color/yolk"
-                    android:textSize="18sp"
+                    android:text="🍱  Solo Lunch Tiffin"
+                    android:textColor="@color/mint_soft"
+                    android:textSize="22sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="₹4,200 / month  •  Lunch &amp; Dinner (52 Meals)"
+                    android:layout_marginTop="5dp"
+                    android:text="₹2,400 / month  •  26 Days (Lunch Only)"
                     android:textColor="@color/white"
-                    android:textSize="15sp"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="✓ Both Lunch &amp; Dinner (26 Days)\n✓ 4 Rotis + 2 Sabjis + Dal &amp; Rice\n✓ Weekend Special Thali + Priority Delivery"
-                    android:textColor="#CCFFFFFF"
-                    android:textSize="13sp" />
+                    android:layout_marginTop="10dp"
+                    android:lineSpacingMultiplier="1.3"
+                    android:text="✓ 4 Soft Rotis + 1 Seasonal Sabji\n✓ Dal / Kadhi + Steamed Rice + Salad\n✓ Free Rajkot Doorstep Delivery at 12:30 PM"
+                    android:textColor="#E0FFFFFF"
+                    android:textSize="14.5sp" />
 
                 <Button
-                    android:id="@+id/btnPlanComplete"
+                    android:id="@+id/btnPlanSolo"
                     android:layout_width="match_parent"
-                    android:layout_height="46dp"
-                    android:layout_marginTop="12dp"
-                    android:backgroundTint="@color/yolk"
-                    android:text="Subscribe Complete Plan"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="14dp"
+                    android:backgroundTint="@color/mint_soft"
+                    android:text="Subscribe Solo Plan"
                     android:textAllCaps="false"
-                    android:textColor="@color/ink"
+                    android:textColor="@color/tiffin_emerald"
+                    android:textSize="15.5sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- Plan 3 -->
+        <!-- Plan 2: Signature Obsidian Black (Most Popular) -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:layout_marginBottom="16dp"
-            app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="18dp"
-            app:cardElevation="3dp">
+            android:layout_marginTop="16dp"
+            app:cardBackgroundColor="@color/ink"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="6dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="18dp">
+                android:padding="20dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/bg_pill_yolk"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="4dp"
+                    android:text="MOST POPULAR"
+                    android:textColor="@color/ink"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="serif"
+                    android:text="👑  Daily Complete Tiffin"
+                    android:textColor="@color/yolk"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:text="₹4,200 / month  •  Lunch &amp; Dinner (52 Meals)"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:lineSpacingMultiplier="1.3"
+                    android:text="✓ Both Lunch &amp; Dinner (26 Days)\n✓ 4 Rotis + 2 Sabjis + Dal &amp; Rice\n✓ Weekend Special Thali + Priority Delivery"
+                    android:textColor="#E0FFFFFF"
+                    android:textSize="14.5sp" />
+
+                <Button
+                    android:id="@+id/btnPlanComplete"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="14dp"
+                    android:backgroundTint="@color/yolk"
+                    android:text="Subscribe Complete Plan"
+                    android:textAllCaps="false"
+                    android:textColor="@color/ink"
+                    android:textSize="15.5sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Plan 3: Imperial Royal Burgundy -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="18dp"
+            app:cardBackgroundColor="@color/tiffin_burgundy"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="6dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_pill_yolk"
+                    android:backgroundTint="@color/champagne_gold"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="4dp"
+                    android:text="ROYAL DELUXE • ALL-INCLUSIVE"
+                    android:textColor="@color/tiffin_burgundy"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
                     android:fontFamily="serif"
                     android:text="✨  Executive Deluxe Tiffin"
-                    android:textColor="@color/ink"
-                    android:textSize="18sp"
+                    android:textColor="@color/champagne_gold"
+                    android:textSize="22sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="5dp"
                     android:text="₹5,600 / month  •  Deluxe Thalis (Lunch &amp; Dinner)"
-                    android:textColor="@color/yolk_deep"
-                    android:textSize="15sp"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="10dp"
+                    android:lineSpacingMultiplier="1.3"
                     android:text="✓ Full Deluxe Thali Twice Daily\n✓ 2 Sabjis + Farsan + Sweet + Chaas\n✓ Sunday Chinese / South Indian Special"
-                    android:textColor="@color/ink_soft"
-                    android:textSize="13sp" />
+                    android:textColor="#E0FFFFFF"
+                    android:textSize="14.5sp" />
 
                 <Button
                     android:id="@+id/btnPlanDeluxe"
                     android:layout_width="match_parent"
-                    android:layout_height="46dp"
-                    android:layout_marginTop="12dp"
-                    android:backgroundTint="@color/ink"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="14dp"
+                    android:backgroundTint="@color/champagne_gold"
                     android:text="Subscribe Deluxe Plan"
                     android:textAllCaps="false"
-                    android:textColor="@color/yolk"
+                    android:textColor="@color/tiffin_burgundy"
+                    android:textSize="15.5sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>

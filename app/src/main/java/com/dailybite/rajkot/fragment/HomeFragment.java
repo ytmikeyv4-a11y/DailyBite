@@ -29,6 +29,7 @@ import com.dailybite.rajkot.MainActivity;
 import com.dailybite.rajkot.R;
 import com.dailybite.rajkot.util.AssetImageLoader;
 import com.dailybite.rajkot.util.MenuRefreshable;
+import com.google.android.material.chip.ChipGroup;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -84,12 +85,30 @@ public class HomeFragment extends Fragment implements MenuRefreshable {
 
         NestedScrollView nsvHome = view.findViewById(R.id.nsvHome);
         View menuSection = view.findViewById(R.id.llHomeMenuSection);
+        View inlineChips = view.findViewById(R.id.hsvInlineCategories);
+        View stickyBar = view.findViewById(R.id.llStickyCategories);
+        ChipGroup stickyGroup = view.findViewById(R.id.chipGroupSticky);
+
         view.findViewById(R.id.btnExploreMenu).setOnClickListener(v ->
                 nsvHome.post(() -> nsvHome.smoothScrollTo(0, menuSection.getTop())));
         view.findViewById(R.id.btnHomeTiffins).setOnClickListener(v -> activity.switchToTiffinsTab());
         view.findViewById(R.id.cardBadgeLocation).setOnClickListener(v -> activity.switchToLocationTab());
 
-        reloadMenu = MenuFragment.bindMenuSection(this, activity, view, false);
+        nsvHome.setOnScrollChangeListener((NestedScrollView.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
+            int stickyThreshold = menuSection.getTop() + inlineChips.getTop();
+            boolean showSticky = scrollY >= stickyThreshold && stickyThreshold > 0;
+            int targetVis = showSticky ? View.VISIBLE : View.GONE;
+            if (stickyBar.getVisibility() != targetVis) {
+                stickyBar.setVisibility(targetVis);
+            }
+        });
+
+        reloadMenu = MenuFragment.bindMenuSection(this, activity, view, false, stickyGroup, () -> {
+            int stickyThreshold = menuSection.getTop() + inlineChips.getTop();
+            if (nsvHome.getScrollY() > stickyThreshold) {
+                nsvHome.post(() -> nsvHome.scrollTo(0, stickyThreshold));
+            }
+        });
         startHeroAnimations(view);
     }
 

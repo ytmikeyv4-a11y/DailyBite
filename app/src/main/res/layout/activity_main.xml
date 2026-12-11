@@ -29,8 +29,8 @@
                 android:orientation="horizontal">
 
                 <ImageView
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:contentDescription="DailyBite Logo"
                     android:scaleType="centerCrop"
                     android:src="@drawable/ic_brand_logo" />
@@ -47,15 +47,15 @@
                         android:fontFamily="serif"
                         android:text="DailyBite"
                         android:textColor="@color/yolk"
-                        android:textSize="20sp"
+                        android:textSize="23sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Rajkot • ~30 min delivery"
-                        android:textColor="#AAFFFFFF"
-                        android:textSize="11sp" />
+                        android:textColor="#BBFFFFFF"
+                        android:textSize="12sp" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -65,20 +65,20 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
                 android:background="@drawable/bg_pill_yolk"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="6dp"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="7dp"
                 android:text="🛒 0"
                 android:textColor="@color/ink"
-                android:textSize="13sp"
+                android:textSize="15sp"
                 android:textStyle="bold" />
 
             <ImageView
                 android:id="@+id/ivTopSettings"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
                 android:background="@drawable/bg_eyebrow_pill"
                 android:contentDescription="Settings"
-                android:padding="7dp"
+                android:padding="8dp"
                 android:src="@drawable/ic_settings" />
         </LinearLayout>
 
@@ -95,6 +95,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/white"
+            app:itemIconSize="26dp"
             app:itemIconTint="@color/ink"
             app:itemTextColor="@color/ink"
             app:labelVisibilityMode="labeled"

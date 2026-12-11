@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+<androidx.core.widget.NestedScrollView
     android:id="@+id/nsvHome"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -23,7 +27,7 @@
         <FrameLayout
             android:id="@+id/flHeroStage"
             android:layout_width="match_parent"
-            android:layout_height="252dp"
+            android:layout_height="282dp"
             android:clipChildren="false"
             android:clipToPadding="false">
 
@@ -35,39 +39,39 @@
                 android:letterSpacing="0.06"
                 android:text="DAILYBITE"
                 android:textColor="#10F5A623"
-                android:textSize="48sp"
+                android:textSize="54sp"
                 android:textStyle="bold" />
 
             <!-- Rotating Orbit Container -->
             <FrameLayout
                 android:id="@+id/flOrbitContainer"
-                android:layout_width="244dp"
-                android:layout_height="244dp"
+                android:layout_width="272dp"
+                android:layout_height="272dp"
                 android:layout_gravity="center"
                 android:clipChildren="false"
                 android:clipToPadding="false">
 
                 <View
-                    android:layout_width="202dp"
-                    android:layout_height="202dp"
+                    android:layout_width="224dp"
+                    android:layout_height="224dp"
                     android:layout_gravity="center"
                     android:background="@drawable/bg_orbit_ring" />
 
                 <!-- Orbit Dish 1 (Top) -->
                 <androidx.cardview.widget.CardView
                     android:id="@+id/cardOrbit1"
-                    android:layout_width="46dp"
-                    android:layout_height="46dp"
+                    android:layout_width="54dp"
+                    android:layout_height="54dp"
                     android:layout_gravity="top|center_horizontal"
                     app:cardBackgroundColor="@color/yolk"
-                    app:cardCornerRadius="23dp"
+                    app:cardCornerRadius="27dp"
                     app:cardElevation="5dp">
 
                     <androidx.cardview.widget.CardView
-                        android:layout_width="42dp"
-                        android:layout_height="42dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
                         android:layout_gravity="center"
-                        app:cardCornerRadius="21dp"
+                        app:cardCornerRadius="24dp"
                         app:cardElevation="0dp">
 
                         <ImageView
@@ -82,18 +86,18 @@
                 <!-- Orbit Dish 2 (Right) -->
                 <androidx.cardview.widget.CardView
                     android:id="@+id/cardOrbit2"
-                    android:layout_width="46dp"
-                    android:layout_height="46dp"
+                    android:layout_width="54dp"
+                    android:layout_height="54dp"
                     android:layout_gravity="center_vertical|end"
                     app:cardBackgroundColor="@color/yolk"
-                    app:cardCornerRadius="23dp"
+                    app:cardCornerRadius="27dp"
                     app:cardElevation="5dp">
 
                     <androidx.cardview.widget.CardView
-                        android:layout_width="42dp"
-                        android:layout_height="42dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
                         android:layout_gravity="center"
-                        app:cardCornerRadius="21dp"
+                        app:cardCornerRadius="24dp"
                         app:cardElevation="0dp">
 
                         <ImageView
@@ -108,18 +112,18 @@
                 <!-- Orbit Dish 3 (Bottom) -->
                 <androidx.cardview.widget.CardView
                     android:id="@+id/cardOrbit3"
-                    android:layout_width="46dp"
-                    android:layout_height="46dp"
+                    android:layout_width="54dp"
+                    android:layout_height="54dp"
                     android:layout_gravity="bottom|center_horizontal"
                     app:cardBackgroundColor="@color/yolk"
-                    app:cardCornerRadius="23dp"
+                    app:cardCornerRadius="27dp"
                     app:cardElevation="5dp">
 
                     <androidx.cardview.widget.CardView
-                        android:layout_width="42dp"
-                        android:layout_height="42dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
                         android:layout_gravity="center"
-                        app:cardCornerRadius="21dp"
+                        app:cardCornerRadius="24dp"
                         app:cardElevation="0dp">
 
                         <ImageView
@@ -134,18 +138,18 @@
                 <!-- Orbit Dish 4 (Left) -->
                 <androidx.cardview.widget.CardView
                     android:id="@+id/cardOrbit4"
-                    android:layout_width="46dp"
-                    android:layout_height="46dp"
+                    android:layout_width="54dp"
+                    android:layout_height="54dp"
                     android:layout_gravity="center_vertical|start"
                     app:cardBackgroundColor="@color/yolk"
-                    app:cardCornerRadius="23dp"
+                    app:cardCornerRadius="27dp"
                     app:cardElevation="5dp">
 
                     <androidx.cardview.widget.CardView
-                        android:layout_width="42dp"
-                        android:layout_height="42dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
                         android:layout_gravity="center"
-                        app:cardCornerRadius="21dp"
+                        app:cardCornerRadius="24dp"
                         app:cardElevation="0dp">
 
                         <ImageView
@@ -160,26 +164,26 @@
 
             <!-- Central Halo -->
             <View
-                android:layout_width="164dp"
-                android:layout_height="164dp"
+                android:layout_width="184dp"
+                android:layout_height="184dp"
                 android:layout_gravity="center"
                 android:background="@drawable/bg_hero_halo" />
 
             <!-- Floating Central Thali Image -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardHeroCenter"
-                android:layout_width="146dp"
-                android:layout_height="146dp"
+                android:layout_width="164dp"
+                android:layout_height="164dp"
                 android:layout_gravity="center"
                 app:cardBackgroundColor="@color/yolk"
-                app:cardCornerRadius="73dp"
+                app:cardCornerRadius="82dp"
                 app:cardElevation="10dp">
 
                 <androidx.cardview.widget.CardView
-                    android:layout_width="140dp"
-                    android:layout_height="140dp"
+                    android:layout_width="156dp"
+                    android:layout_height="156dp"
                     android:layout_gravity="center"
-                    app:cardCornerRadius="70dp"
+                    app:cardCornerRadius="78dp"
                     app:cardElevation="0dp">
 
                     <ImageView
@@ -197,17 +201,17 @@
             android:id="@+id/llHeroEyebrow"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="12dp"
             android:background="@drawable/bg_eyebrow_pill"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingHorizontal="14dp"
-            android:paddingVertical="6dp">
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="7dp">
 
             <View
                 android:id="@+id/vPulseDot"
-                android:layout_width="8dp"
-                android:layout_height="8dp"
+                android:layout_width="9dp"
+                android:layout_height="9dp"
                 android:background="@drawable/bg_yolk_dot" />
 
             <TextView
@@ -217,7 +221,7 @@
                 android:letterSpacing="0.08"
                 android:text="DOORSTEP DELIVERY &amp; TIFFINS IN RAJKOT"
                 android:textColor="@color/yolk_deep"
-                android:textSize="10sp"
+                android:textSize="11.5sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -232,7 +236,7 @@
             android:lineSpacingMultiplier="1.06"
             android:text="Rajkot's Fresh\nDaily Meals &amp;\nDoorstep Bites."
             android:textColor="@color/ink"
-            android:textSize="30sp"
+            android:textSize="34sp"
             android:textStyle="bold" />
 
         <!-- Hero Subtitle -->
@@ -246,41 +250,41 @@
             android:paddingHorizontal="6dp"
             android:text="Order hot Gujarati, Punjabi, South Indian thalis, Chinese &amp; Fast Food combos delivered to your doorstep — or subscribe to our Monthly Tiffin Service for daily meals."
             android:textColor="@color/muted"
-            android:textSize="13sp" />
+            android:textSize="15sp" />
 
         <!-- Hero Action Buttons -->
         <LinearLayout
             android:id="@+id/llHeroActions"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="18dp"
             android:gravity="center"
             android:orientation="horizontal">
 
             <TextView
                 android:id="@+id/btnExploreMenu"
                 android:layout_width="0dp"
-                android:layout_height="44dp"
+                android:layout_height="48dp"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_pill_ink"
                 android:gravity="center"
                 android:text="Explore Full Menu  →"
                 android:textColor="@color/white"
-                android:textSize="13sp"
+                android:textSize="14.5sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/btnHomeTiffins"
                 android:layout_width="0dp"
-                android:layout_height="44dp"
+                android:layout_height="48dp"
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_btn_outline_yolk"
                 android:gravity="center"
                 android:text="Monthly Tiffins"
                 android:textColor="@color/ink"
-                android:textSize="13sp"
+                android:textSize="14.5sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -557,7 +561,7 @@
                     android:letterSpacing="0.14"
                     android:text="OUR MENU"
                     android:textColor="@color/yolk_deep"
-                    android:textSize="11sp"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -569,7 +573,7 @@
                 android:lineSpacingMultiplier="1.08"
                 android:text="Every Craving,\nDelivered Fresh."
                 android:textColor="@color/ink"
-                android:textSize="26sp"
+                android:textSize="30sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -579,28 +583,29 @@
                 android:lineSpacingMultiplier="1.3"
                 android:text="From wholesome Gujarati, Punjabi &amp; South Indian thalis to Fast Food combos and hot Chinese — delivered across Rajkot."
                 android:textColor="@color/muted"
-                android:textSize="12sp" />
+                android:textSize="14sp" />
 
             <!-- Search Input -->
             <EditText
                 android:id="@+id/etSearchMenu"
                 android:layout_width="match_parent"
-                android:layout_height="44dp"
-                android:layout_marginTop="12dp"
+                android:layout_height="50dp"
+                android:layout_marginTop="14dp"
                 android:background="@drawable/bg_input"
                 android:hint="🔍  Search Gujarati Thali, Dosa, Combos, Noodles..."
                 android:inputType="text"
                 android:maxLines="1"
-                android:paddingHorizontal="14dp"
+                android:paddingHorizontal="16dp"
                 android:textColor="@color/ink"
                 android:textColorHint="@color/muted"
-                android:textSize="13sp" />
+                android:textSize="15sp" />
 
-            <!-- Category Chips -->
+            <!-- Inline Category Chips -->
             <HorizontalScrollView
+                android:id="@+id/hsvInlineCategories"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="12dp"
                 android:scrollbars="none">
 
                 <com.google.android.material.chip.ChipGroup
@@ -619,7 +624,9 @@
                         android:checked="true"
                         android:text="Gujarati Thali"
                         android:textColor="@color/chip_text_selector"
+                        android:textSize="14.5sp"
                         app:chipBackgroundColor="@color/chip_bg_selector"
+                        app:chipMinHeight="40dp"
                         app:chipStrokeColor="@color/yolk"
                         app:chipStrokeWidth="1dp" />
 
@@ -630,7 +637,9 @@
                         android:layout_height="wrap_content"
                         android:text="Punjabi Thali"
                         android:textColor="@color/chip_text_selector"
+                        android:textSize="14.5sp"
                         app:chipBackgroundColor="@color/chip_bg_selector"
+                        app:chipMinHeight="40dp"
                         app:chipStrokeColor="@color/yolk"
                         app:chipStrokeWidth="1dp" />
 
@@ -641,7 +650,9 @@
                         android:layout_height="wrap_content"
                         android:text="South Indian Thali"
                         android:textColor="@color/chip_text_selector"
+                        android:textSize="14.5sp"
                         app:chipBackgroundColor="@color/chip_bg_selector"
+                        app:chipMinHeight="40dp"
                         app:chipStrokeColor="@color/yolk"
                         app:chipStrokeWidth="1dp" />
 
@@ -652,7 +663,9 @@
                         android:layout_height="wrap_content"
                         android:text="Fast Food Combos"
                         android:textColor="@color/chip_text_selector"
+                        android:textSize="14.5sp"
                         app:chipBackgroundColor="@color/chip_bg_selector"
+                        app:chipMinHeight="40dp"
                         app:chipStrokeColor="@color/yolk"
                         app:chipStrokeWidth="1dp" />
 
@@ -663,7 +676,9 @@
                         android:layout_height="wrap_content"
                         android:text="Chinese"
                         android:textColor="@color/chip_text_selector"
+                        android:textSize="14.5sp"
                         app:chipBackgroundColor="@color/chip_bg_selector"
+                        app:chipMinHeight="40dp"
                         app:chipStrokeColor="@color/yolk"
                         app:chipStrokeWidth="1dp" />
 
@@ -675,9 +690,111 @@
                 android:id="@+id/rvMenu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="10dp"
                 android:nestedScrollingEnabled="false" />
         </LinearLayout>
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>
+
+<!-- Pinned Sticky Category Chips Bar shown when scrolling through Menu Items -->
+<LinearLayout
+    android:id="@+id/llStickyCategories"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="top"
+    android:background="@color/cream"
+    android:elevation="8dp"
+    android:orientation="vertical"
+    android:visibility="gone">
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="8dp"
+        android:scrollbars="none">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupSticky"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:selectionRequired="true"
+            app:singleLine="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipStickyGujarati"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Gujarati Thali"
+                android:textColor="@color/chip_text_selector"
+                android:textSize="14.5sp"
+                app:chipBackgroundColor="@color/chip_bg_selector"
+                app:chipMinHeight="40dp"
+                app:chipStrokeColor="@color/yolk"
+                app:chipStrokeWidth="1dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipStickyPunjabi"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Punjabi Thali"
+                android:textColor="@color/chip_text_selector"
+                android:textSize="14.5sp"
+                app:chipBackgroundColor="@color/chip_bg_selector"
+                app:chipMinHeight="40dp"
+                app:chipStrokeColor="@color/yolk"
+                app:chipStrokeWidth="1dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipStickySouth"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="South Indian Thali"
+                android:textColor="@color/chip_text_selector"
+                android:textSize="14.5sp"
+                app:chipBackgroundColor="@color/chip_bg_selector"
+                app:chipMinHeight="40dp"
+                app:chipStrokeColor="@color/yolk"
+                app:chipStrokeWidth="1dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipStickyCombos"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Fast Food Combos"
+                android:textColor="@color/chip_text_selector"
+                android:textSize="14.5sp"
+                app:chipBackgroundColor="@color/chip_bg_selector"
+                app:chipMinHeight="40dp"
+                app:chipStrokeColor="@color/yolk"
+                app:chipStrokeWidth="1dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipStickyChinese"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Chinese"
+                android:textColor="@color/chip_text_selector"
+                android:textSize="14.5sp"
+                app:chipBackgroundColor="@color/chip_bg_selector"
+                app:chipMinHeight="40dp"
+                app:chipStrokeColor="@color/yolk"
+                app:chipStrokeWidth="1dp" />
+        </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#44F5A623" />
+</LinearLayout>
+
+</FrameLayout>

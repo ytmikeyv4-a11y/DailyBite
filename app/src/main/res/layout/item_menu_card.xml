@@ -3,23 +3,23 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginVertical="5dp"
+    android:layout_marginVertical="8dp"
     app:cardBackgroundColor="@color/white"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="2dp">
+    app:cardCornerRadius="18dp"
+    app:cardElevation="3dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="10dp">
+        android:padding="14dp">
 
         <androidx.cardview.widget.CardView
-            android:layout_width="78dp"
-            android:layout_height="78dp"
+            android:layout_width="106dp"
+            android:layout_height="106dp"
             app:cardBackgroundColor="@color/emoji_bg"
-            app:cardCornerRadius="12dp"
+            app:cardCornerRadius="14dp"
             app:cardElevation="0dp">
 
             <ImageView
@@ -33,7 +33,7 @@
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
+            android:layout_marginStart="14dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
@@ -51,7 +51,7 @@
                     android:fontFamily="serif"
                     android:text="Kathiyawadi Gujarati Thali"
                     android:textColor="@color/ink"
-                    android:textSize="15sp"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -60,11 +60,11 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
                     android:background="@drawable/bg_pill_yolk"
-                    android:paddingHorizontal="8dp"
-                    android:paddingVertical="2dp"
+                    android:paddingHorizontal="9dp"
+                    android:paddingVertical="3dp"
                     android:text="Popular"
                     android:textColor="@color/ink"
-                    android:textSize="10sp"
+                    android:textSize="11sp"
                     android:textStyle="bold"
                     android:visibility="gone" />
             </LinearLayout>
@@ -73,17 +73,18 @@
                 android:id="@+id/tvDishDesc"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
+                android:layout_marginTop="5dp"
                 android:ellipsize="end"
-                android:maxLines="2"
+                android:lineSpacingMultiplier="1.18"
+                android:maxLines="3"
                 android:text="4 Rotli, 2 Sabji, Dal, Rice, Kadhi &amp; Chaas"
                 android:textColor="@color/muted"
-                android:textSize="12sp" />
+                android:textSize="14sp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="10dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -94,7 +95,7 @@
                     android:layout_weight="1"
                     android:text="₹180"
                     android:textColor="@color/ink"
-                    android:textSize="16sp"
+                    android:textSize="20sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -102,11 +103,11 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:background="@drawable/bg_pill_ink"
-                    android:paddingHorizontal="14dp"
-                    android:paddingVertical="7dp"
+                    android:paddingHorizontal="18dp"
+                    android:paddingVertical="9dp"
                     android:text="+ Add"
                     android:textColor="@color/white"
-                    android:textSize="12sp"
+                    android:textSize="14sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
