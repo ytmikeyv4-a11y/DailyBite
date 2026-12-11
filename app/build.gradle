@@ -14,9 +14,22 @@ android {
         versionName project.hasProperty('vn') ? project.property('vn').toString() : "1.0"
     }
 
+    signingConfigs {
+        dailybiteSign {
+            storeFile file('dailybite-signing.jks')
+            storePassword 'dailybite123'
+            keyAlias 'dailybite'
+            keyPassword 'dailybite123'
+        }
+    }
+
     buildTypes {
+        debug {
+            signingConfig signingConfigs.dailybiteSign
+        }
         release {
             minifyEnabled false
+            signingConfig signingConfigs.dailybiteSign
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
