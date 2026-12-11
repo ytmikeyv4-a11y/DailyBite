@@ -26,8 +26,11 @@ import com.dailybite.rajkot.MainActivity;
 import com.dailybite.rajkot.R;
 import com.dailybite.rajkot.db.DailyBiteDbHelper;
 import com.dailybite.rajkot.location.LocationHelper;
+import com.dailybite.shared.model.CloudTiffinEvent;
+import com.dailybite.shared.net.DailyBiteCloudClient;
 
 import java.util.Locale;
+import java.util.concurrent.Executors;
 
 public class TiffinFragment extends Fragment {
 
@@ -188,18 +191,45 @@ public class TiffinFragment extends Fragment {
                     return;
                 }
 
-                String passId = dbHelper.subscribeTiffin(
-                        planName, mealStyle, duration, monthlyPrice, name, phone, address, startDate
-                );
-                dialog.dismiss();
+                String finalStartDate = startDate;
+                positive.setEnabled(false);
+                positive.setText("Checking...");
+                activity.checkStoreOpenBeforeOrder(() -> {
+                    positive.setEnabled(true);
+                    positive.setText("Activate Plan");
 
-                new AlertDialog.Builder(requireContext())
-                        .setTitle("🎉 Monthly Tiffin Activated!")
-                        .setMessage("Pass ID: " + passId + "\nPlan: " + planName + " (₹" + monthlyPrice + "/mo)\n" +
-                                "Meal Style: " + mealStyle + "\nAddress: " + address + "\nStarts: " + startDate)
-                        .setPositiveButton("View Saved Pass", (d2, w) -> ((MainActivity) requireActivity()).switchToOrdersTab())
-                        .setNegativeButton("OK", null)
-                        .show();
+                    String passId = dbHelper.subscribeTiffin(
+                            planName, mealStyle, duration, monthlyPrice, name, phone, address, finalStartDate
+                    );
+                    dialog.dismiss();
+
+                    CloudTiffinEvent event = new CloudTiffinEvent(
+                            passId,
+                            planName,
+                            mealStyle,
+                            duration,
+                            monthlyPrice,
+                            name,
+                            phone,
+                            address,
+                            finalStartDate,
+                            "Active Monthly Pass (Auto-Confirmed)",
+                            System.currentTimeMillis()
+                    );
+                    Executors.newSingleThreadExecutor().execute(() ->
+                            DailyBiteCloudClient.publishTiffin(event));
+
+                    new AlertDialog.Builder(requireContext())
+                            .setTitle("🎉 Monthly Tiffin Activated!")
+                            .setMessage("Pass ID: " + passId + "\nPlan: " + planName + " (₹" + monthlyPrice + "/mo)\n" +
+                                    "Meal Style: " + mealStyle + "\nAddress: " + address + "\nStarts: " + finalStartDate + "\nStatus: Auto-Confirmed")
+                            .setPositiveButton("View Saved Pass", (d2, w) -> activity.switchToOrdersTab())
+                            .setNegativeButton("OK", null)
+                            .show();
+                }, () -> {
+                    positive.setEnabled(true);
+                    positive.setText("Activate Plan");
+                });
             });
         });
 

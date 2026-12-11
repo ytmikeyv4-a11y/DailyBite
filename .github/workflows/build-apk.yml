@@ -43,35 +43,42 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
-      - name: Build Signed Release APK
+      - name: Build Signed Release APKs
         run: |
           set -o pipefail
-          ./gradlew assembleRelease -Pvc="${{ env.VC }}" -Pvn="${{ env.VN }}" --no-daemon --stacktrace 2>&1 | tee gradle_build.log || {
+          ./gradlew :app:assembleRelease :admin:assembleRelease -Pvc="${{ env.VC }}" -Pvn="${{ env.VN }}" --no-daemon --stacktrace 2>&1 | tee gradle_build.log || {
             echo "### Gradle Failure Tail" >> "$GITHUB_STEP_SUMMARY"
             tail -n 60 gradle_build.log >> "$GITHUB_STEP_SUMMARY"
             exit 1
           }
 
-      - name: Prepare DailyBite.apk
-        run: cp app/build/outputs/apk/release/app-release.apk DailyBite.apk
+      - name: Prepare Release APKs
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk DailyBite.apk
+          cp admin/build/outputs/apk/release/admin-release.apk DailyBite-Admin.apk
 
-      - name: Publish APK to GitHub Releases
+      - name: Publish APKs to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ env.VN }}
           name: DailyBite v${{ env.VN }}
-          files: DailyBite.apk
+          files: |
+            DailyBite.apk
+            DailyBite-Admin.apk
           make_latest: true
 
       - name: Update version.json for In-App Auto-Updater
         run: |
           python3 - <<'PY'
           import json, os
+          repo = os.environ["GITHUB_REPOSITORY"]
+          vn = os.environ["VN"]
           data = {
               "versionCode": int(os.environ["VC"]),
-              "versionName": os.environ["VN"],
-              "apkUrl": f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/latest/download/DailyBite.apk",
-              "releaseNotes": f"DailyBite v{os.environ['VN']} — Larger dish photos & latest improvements."
+              "versionName": vn,
+              "apkUrl": f"https://github.com/{repo}/releases/latest/download/DailyBite.apk",
+              "adminApkUrl": f"https://github.com/{repo}/releases/latest/download/DailyBite-Admin.apk",
+              "releaseNotes": f"DailyBite v{vn} — Live Kitchen status sync & latest improvements."
           }
           with open("version.json", "w", encoding="utf-8") as f:
               json.dump(data, f, indent=2)

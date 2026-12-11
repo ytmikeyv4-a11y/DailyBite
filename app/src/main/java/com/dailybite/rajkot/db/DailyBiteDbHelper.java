@@ -15,6 +15,7 @@ import com.dailybite.rajkot.util.AuthValidator;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.security.SecureRandom;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -295,9 +296,12 @@ public class DailyBiteDbHelper extends SQLiteOpenHelper {
         }
     }
 
+    private static final SecureRandom ORDER_RANDOM = new SecureRandom();
+
     public String placeOrder(String customerName, String phone, String address, List<CartItem> items, int total) {
-        String orderNo = "DB" + String.valueOf(System.currentTimeMillis()).substring(8);
-        String now = new SimpleDateFormat("dd MMM, hh:mm a", Locale.getDefault()).format(new Date());
+        long ms = System.currentTimeMillis();
+        String orderNo = String.format(Locale.US, "DB%03d%03d", (int) (ms % 1000L), ORDER_RANDOM.nextInt(1000));
+        String now = new SimpleDateFormat("dd MMM, hh:mm a", Locale.getDefault()).format(new Date(ms));
 
         StringBuilder summary = new StringBuilder();
         for (int i = 0; i < items.size(); i++) {
@@ -313,13 +317,28 @@ public class DailyBiteDbHelper extends SQLiteOpenHelper {
         cv.put("address", address);
         cv.put("items_summary", summary.toString());
         cv.put("total_amount", total);
-        cv.put("status", "Out for Delivery (~30 min)");
+        cv.put("status", "Auto-Accepted • Preparing (~30 min)");
         cv.put("created_at", now);
 
         SQLiteDatabase db = getWritableDatabase();
         db.insert(TABLE_ORDERS, null, cv);
         clearCart();
         return orderNo;
+    }
+
+    public boolean updateOrderStatusByOrderNo(String orderNo, String newStatus) {
+        if (orderNo == null || newStatus == null || orderNo.trim().isEmpty() || newStatus.trim().isEmpty()) {
+            return false;
+        }
+        ContentValues cv = new ContentValues();
+        cv.put("status", newStatus.trim());
+        int rows = getWritableDatabase().update(
+                TABLE_ORDERS,
+                cv,
+                "order_no = ? AND status != ?",
+                new String[]{orderNo.trim(), newStatus.trim()}
+        );
+        return rows > 0;
     }
 
     public List<OrderRecord> getAllOrders() {
@@ -345,7 +364,8 @@ public class DailyBiteDbHelper extends SQLiteOpenHelper {
 
     public String subscribeTiffin(String planName, String mealStyle, String duration, int monthlyPrice,
                                   String customerName, String phone, String address, String startDate) {
-        String passId = "DBT" + String.valueOf(System.currentTimeMillis()).substring(8);
+        long ms = System.currentTimeMillis();
+        String passId = String.format(Locale.US, "DBT%03d%03d", (int) (ms % 1000L), ORDER_RANDOM.nextInt(1000));
 
         ContentValues cv = new ContentValues();
         cv.put("pass_id", passId);
@@ -357,7 +377,7 @@ public class DailyBiteDbHelper extends SQLiteOpenHelper {
         cv.put("phone", phone);
         cv.put("address", address);
         cv.put("start_date", startDate);
-        cv.put("status", "Active Monthly Pass");
+        cv.put("status", "Active Monthly Pass (Auto-Confirmed)");
 
         getWritableDatabase().insert(TABLE_TIFFINS, null, cv);
         return passId;

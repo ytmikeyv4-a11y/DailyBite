@@ -1,0 +1,183 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.dailybite.admin"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:4:5-67
+11-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:4:22-64
+12    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+12-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:5:5-77
+12-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:5:22-74
+13    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+13-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:6:5-77
+13-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:6:22-74
+14    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+14-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:7:5-87
+14-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:7:22-84
+15    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+15-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:8:5-83
+15-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:8:22-80
+16    <uses-permission android:name="android.permission.VIBRATE" />
+16-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:9:5-66
+16-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:9:22-63
+17
+18    <permission
+18-->[androidx.core:core:1.9.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\a309491863f1cad1388d82071cb60f8c\transformed\core-1.9.0\AndroidManifest.xml:22:5-24:47
+19        android:name="com.dailybite.admin.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+19-->[androidx.core:core:1.9.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\a309491863f1cad1388d82071cb60f8c\transformed\core-1.9.0\AndroidManifest.xml:23:9-81
+20        android:protectionLevel="signature" />
+20-->[androidx.core:core:1.9.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\a309491863f1cad1388d82071cb60f8c\transformed\core-1.9.0\AndroidManifest.xml:24:9-44
+21
+22    <uses-permission android:name="com.dailybite.admin.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+22-->[androidx.core:core:1.9.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\a309491863f1cad1388d82071cb60f8c\transformed\core-1.9.0\AndroidManifest.xml:26:5-97
+22-->[androidx.core:core:1.9.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\a309491863f1cad1388d82071cb60f8c\transformed\core-1.9.0\AndroidManifest.xml:26:22-94
+23
+24    <application
+24-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:11:5-51:19
+25        android:allowBackup="true"
+25-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:12:9-35
+26        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+26-->[androidx.core:core:1.9.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\a309491863f1cad1388d82071cb60f8c\transformed\core-1.9.0\AndroidManifest.xml:28:18-86
+27        android:debuggable="true"
+28        android:extractNativeLibs="false"
+29        android:icon="@mipmap/ic_launcher"
+29-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:13:9-43
+30        android:label="@string/app_name"
+30-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:14:9-41
+31        android:roundIcon="@mipmap/ic_launcher_round"
+31-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:15:9-54
+32        android:supportsRtl="true"
+32-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:16:9-35
+33        android:theme="@style/Theme.DailyBite" >
+33-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:17:9-47
+34        <activity
+34-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:19:9-27:20
+35            android:name="com.dailybite.admin.AdminPinActivity"
+35-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:20:13-45
+36            android:exported="true"
+36-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:21:13-36
+37            android:windowSoftInputMode="adjustResize" >
+37-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:22:13-55
+38            <intent-filter>
+38-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:23:13-26:29
+39                <action android:name="android.intent.action.MAIN" />
+39-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:24:17-69
+39-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:24:25-66
+40
+41                <category android:name="android.intent.category.LAUNCHER" />
+41-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:25:17-77
+41-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:25:27-74
+42            </intent-filter>
+43        </activity>
+44        <activity
+44-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:29:9-33:58
+45            android:name="com.dailybite.admin.AdminMainActivity"
+45-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:30:13-46
+46            android:exported="false"
+46-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:31:13-37
+47            android:launchMode="singleTop"
+47-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:32:13-43
+48            android:windowSoftInputMode="adjustResize" />
+48-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:33:13-55
+49
+50        <service
+50-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:35:9-39:56
+51            android:name="com.dailybite.admin.service.AdminLiveService"
+51-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:36:13-53
+52            android:enabled="true"
+52-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:37:13-35
+53            android:exported="false"
+53-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:38:13-37
+54            android:foregroundServiceType="dataSync" />
+54-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:39:13-53
+55
+56        <provider
+57            android:name="androidx.core.content.FileProvider"
+57-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:42:13-62
+58            android:authorities="com.dailybite.admin.fileprovider"
+58-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:43:13-64
+59            android:exported="false"
+59-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:44:13-37
+60            android:grantUriPermissions="true" >
+60-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:45:13-47
+61            <meta-data
+61-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:46:13-48:54
+62                android:name="android.support.FILE_PROVIDER_PATHS"
+62-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:47:17-67
+63                android:resource="@xml/file_paths" />
+63-->C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\AndroidManifest.xml:48:17-51
+64        </provider>
+65        <provider
+65-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\70145bbbde0c2efc56f871bf5a5b1060\transformed\emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
+66            android:name="androidx.startup.InitializationProvider"
+66-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\70145bbbde0c2efc56f871bf5a5b1060\transformed\emoji2-1.2.0\AndroidManifest.xml:25:13-67
+67            android:authorities="com.dailybite.admin.androidx-startup"
+67-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\70145bbbde0c2efc56f871bf5a5b1060\transformed\emoji2-1.2.0\AndroidManifest.xml:26:13-68
+68            android:exported="false" >
+68-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\70145bbbde0c2efc56f871bf5a5b1060\transformed\emoji2-1.2.0\AndroidManifest.xml:27:13-37
+69            <meta-data
+69-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\70145bbbde0c2efc56f871bf5a5b1060\transformed\emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
+70                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+70-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\70145bbbde0c2efc56f871bf5a5b1060\transformed\emoji2-1.2.0\AndroidManifest.xml:30:17-75
+71                android:value="androidx.startup" />
+71-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\70145bbbde0c2efc56f871bf5a5b1060\transformed\emoji2-1.2.0\AndroidManifest.xml:31:17-49
+72            <meta-data
+72-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\Alan Thomas\.gradle\caches\transforms-3\8c09915ed6a0dc01715a9483156714de\transformed\lifecycle-process-2.6.1\AndroidManifest.xml:29:13-31:52
+73                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+73-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\Alan Thomas\.gradle\caches\transforms-3\8c09915ed6a0dc01715a9483156714de\transformed\lifecycle-process-2.6.1\AndroidManifest.xml:30:17-78
+74                android:value="androidx.startup" />
+74-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\Alan Thomas\.gradle\caches\transforms-3\8c09915ed6a0dc01715a9483156714de\transformed\lifecycle-process-2.6.1\AndroidManifest.xml:31:17-49
+75            <meta-data
+75-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
+76                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+76-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+77                android:value="androidx.startup" />
+77-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
+78        </provider>
+79
+80        <receiver
+80-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
+81            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+81-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
+82            android:directBootAware="false"
+82-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
+83            android:enabled="true"
+83-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
+84            android:exported="true"
+84-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
+85            android:permission="android.permission.DUMP" >
+85-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
+86            <intent-filter>
+86-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
+87                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+87-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
+87-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
+88            </intent-filter>
+89            <intent-filter>
+89-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
+90                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+90-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
+90-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
+91            </intent-filter>
+92            <intent-filter>
+92-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
+93                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+93-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
+93-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
+94            </intent-filter>
+95            <intent-filter>
+95-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
+96                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+96-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
+96-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Alan Thomas\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
+97            </intent-filter>
+98        </receiver>
+99    </application>
+100
+101</manifest>

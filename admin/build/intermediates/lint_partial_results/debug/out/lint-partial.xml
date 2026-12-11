@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.2.2" type="partial_results">
+    <map id="UnsafeIntentLaunch">
+            <map id="unprotected">
+                <entry
+                    name="com.dailybite.admin.AdminPinActivity"
+                    boolean="true"/>
+            </map>
+    </map>
+    <map id="UnsafeImplicitIntentLaunch">
+            <map id="actionsSent">
+                    <map id="android.intent.action.VIEW (used to start an activity)">
+                        <location id="0"
+                            file="${:admin*debug*MAIN*sourceProvider*0*javaDir*0}/com/dailybite/admin/fragment/AdminControlFragment.java"
+                            line="91"
+                            column="31"
+                            startOffset="3738"
+                            endLine="91"
+                            endColumn="117"
+                            endOffset="3824"/>
+                    </map>
+                    <map id="android.intent.action.DIAL (used to start an activity)">
+                        <location id="0"
+                            file="${:admin*debug*MAIN*sourceProvider*0*javaDir*0}/com/dailybite/admin/fragment/AdminOrdersFragment.java"
+                            line="201"
+                            column="25"
+                            startOffset="8931"
+                            endLine="201"
+                            endColumn="92"
+                            endOffset="8998"/>
+                        <location id="1"
+                            file="${:admin*debug*MAIN*sourceProvider*0*javaDir*0}/com/dailybite/admin/fragment/AdminTiffinsFragment.java"
+                            line="55"
+                            column="31"
+                            startOffset="2012"
+                            endLine="55"
+                            endColumn="95"
+                            endOffset="2076"/>
+                    </map>
+            </map>
+            <map id="actionsRegisteredNonExported">
+                <entry
+                    name="com.dailybite.admin.ACTION_DATA_UPDATED (used to send a broadcast)"
+                    boolean="true"/>
+            </map>
+    </map>
+    <map id="NotificationPermission">
+        <entry
+            name="source"
+            boolean="true"/>
+    </map>
+    <map id="UnusedResources">
+        <location id="R.color.emoji_bg"
+            file="${:admin*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="12"
+            column="12"
+            startOffset="438"
+            endLine="12"
+            endColumn="27"
+            endOffset="453"/>
+        <location id="R.drawable.ic_nav_location"
+            file="${:admin*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_nav_location.xml"
+            line="2"
+            column="1"
+            startOffset="39"
+            endLine="10"
+            endColumn="10"
+            endOffset="478"/>
+        <location id="R.color.tiffin_burgundy"
+            file="${:admin*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="15"
+            column="12"
+            startOffset="577"
+            endLine="15"
+            endColumn="34"
+            endOffset="599"/>
+        <location id="R.style.Theme_DailyBite_Splash"
+            file="${:admin*debug*MAIN*sourceProvider*0*resDir*0}/values/themes.xml"
+            line="14"
+            column="12"
+            startOffset="701"
+            endLine="14"
+            endColumn="41"
+            endOffset="730"/>
+        <location id="R.drawable.bg_hero_halo"
+            file="${:admin*debug*MAIN*sourceProvider*0*resDir*0}/drawable/bg_hero_halo.xml"
+            line="2"
+            column="1"
+            startOffset="39"
+            endLine="8"
+            endColumn="9"
+            endOffset="256"/>
+        <location id="R.drawable.bg_orbit_ring"
+            file="${:admin*debug*MAIN*sourceProvider*0*resDir*0}/drawable/bg_orbit_ring.xml"
+            line="2"
+            column="1"
+            startOffset="39"
+            endLine="10"
+            endColumn="9"
+            endOffset="337"/>
+        <location id="R.color.champagne_gold"
+            file="${:admin*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="17"
+            column="12"
+            startOffset="671"
+            endLine="17"
+            endColumn="33"
+            endOffset="692"/>
+        <location id="R.drawable.bg_auth_segment"
+            file="${:admin*debug*MAIN*sourceProvider*0*resDir*0}/drawable/bg_auth_segment.xml"
+            line="2"
+            column="1"
+            startOffset="39"
+            endLine="6"
+            endColumn="9"
+            endOffset="222"/>
+        <location id="R.drawable.bg_yolk_dot"
+            file="${:admin*debug*MAIN*sourceProvider*0*resDir*0}/drawable/bg_yolk_dot.xml"
+            line="2"
+            column="1"
+            startOffset="39"
+            endLine="5"
+            endColumn="9"
+            endOffset="181"/>
+        <location id="R.drawable.bg_btn_google"
+            file="${:admin*debug*MAIN*sourceProvider*0*resDir*0}/drawable/bg_btn_google.xml"
+            line="2"
+            column="1"
+            startOffset="39"
+            endLine="9"
+            endColumn="9"
+            endOffset="304"/>
+        <location id="R.drawable.bg_thank_card"
+            file="${:admin*debug*MAIN*sourceProvider*0*resDir*0}/drawable/bg_thank_card.xml"
+            line="2"
+            column="1"
+            startOffset="39"
+            endLine="9"
+            endColumn="9"
+            endOffset="302"/>
+        <location id="R.drawable.ic_nav_cart"
+            file="${:admin*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_nav_cart.xml"
+            line="2"
+            column="1"
+            startOffset="39"
+            endLine="10"
+            endColumn="10"
+            endOffset="682"/>
+        <entry
+            name="model"
+            string="color[tiffin_burgundy(D),badge_red(U),ink(U),green_active(U),mint_soft(U),champagne_gold(D),cream(U),yolk_deep(U),tiffin_emerald(U),card_border(D),yolk(U),emoji_bg(D),ink_soft(U),white(U),launcher_obsidian(U),muted(U)],drawable[bg_btn_danger(U),bg_pill_ink(U),ic_nav_menu(U),bg_hero_halo(D),bg_yolk_dot(D),bg_btn_outline_yolk(U),ic_nav_orders(U),bg_eyebrow_pill(U),bg_orbit_ring(D),ic_nav_tiffin(U),bg_thank_card(D),bg_auth_segment(D),bg_pill_yolk(U),bg_btn_google(D),ic_settings(U),ic_nav_location(D),ic_stat_dailybite(U),bg_input(U),ic_nav_cart(D),ic_nav_home(D),ic_brand_logo(U)],id[tvAdmOrderTotal(U),etAdminPin(U),btnAdmOut(U),btnBroadcastStoreStatus(U),adminFragmentContainer(U),rowAdminGithubRepo(U),etAdminSearchOrders(U),nav_admin_records(U),etClosedNotice(U),tvLiveServiceBanner(U),btnUnlockAdmin(U),chipOrdOut(U),btnShareAdminReport(U),btnLockNowSettings(U),tvAdmPassId(U),rvAdminOrders(U),tvRecordsLedgerBody(U),swAdminLiveAlerts(U),tvAdmCustomerMeta(U),rowOpenGithubReleases(U),tvAdmTiffinPlan(U),tvAdmTiffinStatus(U),tvAdmTiffinSummary(U),tvAdmTiffinCustomer(U),rowCheckAdminUpdate(U),etAdminSearchTiffins(U),swKitchenOpen(U),btnAdmTiffinCall(U),btnAdmCall(U),tvAdmOrderNo(U),nav_admin_control(U),chipOrdDelivered(U),tvAdmPassPrice(U),nav_admin_orders(U),btnAdminSyncNow(U),tilAdminPin(U),tvAdminGithubRepoValue(U),cgAdminOrderFilter(U),btnAdmDone(U),nav_admin_tiffins(U),tvDefaultPinHint(U),btnTestOrderAlert(U),chipOrdPreparing(U),rvAdminTiffins(U),chipPresetClosed3(U),chipPresetClosed1(U),chipPresetClosed2(U),tvStatOrderSales(U),chipOrdAll(D),tvKitchenStatusTitle(U),tvAdminTiffinsEmpty(U),cardKitchenControl(D),btnAdminLockTop(U),tvStatTotalOrders(U),tvStatActiveOrders(U),tvAdmStatusBadge(U),llClosedNoticeBox(U),tvAdmItems(U),btnClearAdminRecords(U),tvAdmAddress(U),btnChangeAdminPin(U),adminBottomNav(U),tvAdmTiffinAddr(U),tvAdminOrdersEmpty(U)],layout[fragment_admin_tiffins(U),activity_admin_pin(U),activity_admin_main(U),item_admin_tiffin(U),fragment_admin_orders(U),fragment_admin_records(U),fragment_admin_control(U),item_admin_order(U)],menu[admin_bottom_nav(U)],mipmap[ic_launcher_round(U),ic_launcher_foreground(U),ic_launcher(U)],string[app_name(U)],style[Widget_MaterialComponents_Chip_Choice(R),Theme_DailyBite(U),Theme_MaterialComponents_Light_NoActionBar(R),Theme_DailyBite_Splash(D),Widget_MaterialComponents_TextInputLayout_OutlinedBox(R)],xml[file_paths(U)];10^d^1,11^2,14^a,15^d,1a^2,1c^a,1d^d,1e^a,21^d,65^8^4^d^21^2^f,66^2^24^1c^d^76^11^a^f,67^6^2^24^a^1c^17^d^3^6d,68^d^2^3^c^f^15,69^2^a^d^21^17^1c^f^3^7^72,6a^2^f^d^7^1c^10^1,6b^2^d^7^15^1^f^3,6c^d^2^7^c^f^17^3^15^1c^11,6d^16^19^12^1e,6e^e^6f,70^e^6f,73^74^a^7^2^d^6,75^73^2;;;"/>
+        <location id="R.drawable.ic_nav_home"
+            file="${:admin*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_nav_home.xml"
+            line="2"
+            column="1"
+            startOffset="39"
+            endLine="10"
+            endColumn="10"
+            endOffset="342"/>
+        <location id="R.color.card_border"
+            file="${:admin*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="10"
+            column="12"
+            startOffset="346"
+            endLine="10"
+            endColumn="30"
+            endOffset="364"/>
+    </map>
+
+</incidents>

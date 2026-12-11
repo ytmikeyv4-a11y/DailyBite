@@ -82,6 +82,21 @@
                 android:src="@drawable/ic_settings" />
         </LinearLayout>
 
+        <!-- Global Kitchen Out-of-Service Banner -->
+        <TextView
+            android:id="@+id/tvStoreClosedBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/badge_red"
+            android:gravity="center"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="8dp"
+            android:text="🚫 Temporarily Out of Service — Please check back soon!"
+            android:textColor="@color/white"
+            android:textSize="12.5sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
         <!-- Fragment Host -->
         <FrameLayout
             android:id="@+id/fragmentContainer"

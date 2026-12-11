@@ -1,0 +1,571 @@
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\build.gradle:45: Warning: A newer version of androidx.appcompat:appcompat than 1.6.1 is available: 1.8.0 [GradleDependency]
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\build.gradle:46: Warning: A newer version of com.google.android.material:material than 1.11.0 is available: 1.14.0 [GradleDependency]
+    implementation 'com.google.android.material:material:1.11.0'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\build.gradle:47: Warning: A newer version of androidx.constraintlayout:constraintlayout than 2.1.4 is available: 2.2.2 [GradleDependency]
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\build.gradle:48: Warning: A newer version of androidx.recyclerview:recyclerview than 1.3.2 is available: 1.4.0 [GradleDependency]
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "GradleDependency":
+   This detector looks for usages of libraries where the version you are using
+   is not the current stable release. Using older versions is fine, and there
+   are cases where you deliberately want to stick with an older version.
+   However, you may simply not be aware that a more recent version is
+   available, and that is what this lint check helps find.
+
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\adapter\AdminOrderAdapter.java:35: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+        notifyDataSetChanged();
+        ~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\adapter\AdminTiffinAdapter.java:33: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+        notifyDataSetChanged();
+        ~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "NotifyDataSetChanged":
+   The RecyclerView adapter's onNotifyDataSetChanged method does not specify
+   what about the data set has changed, forcing any observers to assume that
+   all existing items and structure may no longer be valid. `LayoutManager`s
+   will be forced to fully rebind and relayout all visible views.
+
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\drawable\ic_settings.xml:9: Warning: Very long vector path (904 characters), which is bad for performance. Considering reducing precision, removing minor details or rasterizing vector. [VectorPath]
+        android:pathData="M19.14,12.94c0.04,-0.3 0.06,-0.61 0.06,-0.94 0,-0.32 -0.02,-0.64 -0.07,-0.94l2.03,-1.58c0.18,-0.14 0.23,-0.41 0.12,-0.61l-1.92,-3.32c-0.12,-0.22 -0.37,-0.29 -0.59,-0.22l-2.39,0.96c-0.5,-0.38 -1.03,-0.7 -1.62,-0.94L14.4,2.81c-0.04,-0.24 -0.24,-0.41 -0.48,-0.41h-3.84c-0.24,0 -0.43,0.17 -0.47,0.41L9.25,5.35C8.66,5.59 8.12,5.92 7.63,6.29L5.24,5.33c-0.22,-0.08 -0.47,0 -0.59,0.22L2.74,8.87C2.62,9.08 2.66,9.34 2.86,9.48l2.03,1.58C4.84,11.36 4.8,11.69 4.8,12s0.02,0.64 0.07,0.94l-2.03,1.58c-0.18,0.14 -0.23,0.41 -0.12,0.61l1.92,3.32c0.12,0.22 0.37,0.29 0.59,0.22l2.39,-0.96c0.5,0.38 1.03,0.7 1.62,0.94l0.36,2.54c0.05,0.24 0.24,0.41 0.48,0.41h3.84c0.24,0 0.44,-0.17 0.47,-0.41l0.36,-2.54c0.59,-0.24 1.13,-0.56 1.62,-0.94l2.39,0.96c0.22,0.08 0.47,0 0.59,-0.22l1.92,-3.32c0.12,-0.22 0.07,-0.47 -0.12,-0.61L19.14,12.94zM12,15.6c-1.98,0 -3.6,-1.62 -3.6,-3.6s1.62,-3.6 3.6,-3.6 3.6,1.62 3.6,3.6 -1.62,3.6 -3.6,3.6z" />
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "VectorPath":
+   Using long vector paths is bad for performance. There are several ways to
+   make the pathData shorter:
+   * Using less precision
+   * Removing some minor details
+   * Using the Android Studio vector conversion tool
+   * Rasterizing the image (converting to PNG)
+
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_tiffins.xml:16: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+        <LinearLayout
+         ~~~~~~~~~~~~
+
+   Explanation for issues of type "DisableBaselineAlignment":
+   When a LinearLayout is used to distribute the space proportionally between
+   nested layouts, the baseline alignment property should be turned off to
+   make the layout computation faster.
+
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\activity_admin_main.xml:6: Warning: Possible overdraw: Root element paints background @color/cream with a theme that also paints a background (inferred theme is @style/Theme.DailyBite) [Overdraw]
+    android:background="@color/cream">
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\activity_admin_pin.xml:6: Warning: Possible overdraw: Root element paints background @color/ink with a theme that also paints a background (inferred theme is @style/Theme.DailyBite) [Overdraw]
+    android:background="@color/ink"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "Overdraw":
+   If you set a background drawable on a root view, then you should use a
+   custom theme where the theme background is null. Otherwise, the theme
+   background will be painted first, only to have your custom background
+   completely cover it; this is called "overdraw".
+
+   NOTE: This detector relies on figuring out which layouts are associated
+   with which activities based on scanning the Java code, and it's currently
+   doing that using an inexact pattern matching algorithm. Therefore, it can
+   incorrectly conclude which activity the layout is associated with and then
+   wrongly complain that a background-theme is hidden.
+
+   If you want your custom background on multiple pages, then you should
+   consider making a custom theme with your custom background and just using
+   that theme instead of a root element background.
+
+   Of course it's possible that your custom drawable is translucent and you
+   want it to be mixed with the background. However, you will get better
+   performance if you pre-mix the background with your drawable and use that
+   resulting image or color as a custom theme background instead.
+
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\drawable\bg_auth_segment.xml:2: Warning: The resource R.drawable.bg_auth_segment appears to be unused [UnusedResources]
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+^
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\drawable\bg_btn_google.xml:2: Warning: The resource R.drawable.bg_btn_google appears to be unused [UnusedResources]
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+^
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\drawable\bg_hero_halo.xml:2: Warning: The resource R.drawable.bg_hero_halo appears to be unused [UnusedResources]
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+^
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\drawable\bg_orbit_ring.xml:2: Warning: The resource R.drawable.bg_orbit_ring appears to be unused [UnusedResources]
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+^
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\drawable\bg_thank_card.xml:2: Warning: The resource R.drawable.bg_thank_card appears to be unused [UnusedResources]
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+^
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\drawable\bg_yolk_dot.xml:2: Warning: The resource R.drawable.bg_yolk_dot appears to be unused [UnusedResources]
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+^
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\values\colors.xml:10: Warning: The resource R.color.card_border appears to be unused [UnusedResources]
+    <color name="card_border">#2EF5A623</color>
+           ~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\values\colors.xml:12: Warning: The resource R.color.emoji_bg appears to be unused [UnusedResources]
+    <color name="emoji_bg">#FFF4DB</color>
+           ~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\values\colors.xml:15: Warning: The resource R.color.tiffin_burgundy appears to be unused [UnusedResources]
+    <color name="tiffin_burgundy">#431224</color>
+           ~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\values\colors.xml:17: Warning: The resource R.color.champagne_gold appears to be unused [UnusedResources]
+    <color name="champagne_gold">#FFE082</color>
+           ~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\drawable\ic_nav_cart.xml:2: Warning: The resource R.drawable.ic_nav_cart appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+^
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\drawable\ic_nav_home.xml:2: Warning: The resource R.drawable.ic_nav_home appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+^
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\drawable\ic_nav_location.xml:2: Warning: The resource R.drawable.ic_nav_location appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+^
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\values\themes.xml:14: Warning: The resource R.style.Theme_DailyBite_Splash appears to be unused [UnusedResources]
+    <style name="Theme.DailyBite.Splash" parent="Theme.DailyBite">
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedResources":
+   Unused resources make applications larger and slow down builds.
+
+
+   The unused resource check can ignore tests. If you want to include
+   resources that are only referenced from tests, consider packaging them in a
+   test source set instead.
+
+   You can include test sources in the unused resource check by setting the
+   system property lint.unused-resources.include-tests =true, and to exclude
+   them (usually for performance reasons), use
+   lint.unused-resources.exclude-tests =true.
+   ,
+
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_tiffins.xml:23: Warning: This LinearLayout layout or its LinearLayout parent is unnecessary [UselessParent]
+            <LinearLayout
+             ~~~~~~~~~~~~
+
+   Explanation for issues of type "UselessParent":
+   A layout with children that has no siblings, is not a scrollview or a root
+   layout, and does not have a background, can be removed and have its
+   children moved directly into the parent for a flatter and more efficient
+   layout hierarchy.
+
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\mipmap-anydpi-v26\ic_launcher.xml:2: Warning: The application adaptive icon is missing a monochrome tag [MonochromeLauncherIcon]
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+^
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\mipmap-anydpi-v26\ic_launcher_round.xml:2: Warning: The application adaptive roundIcon is missing a monochrome tag [MonochromeLauncherIcon]
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+^
+
+   Explanation for issues of type "MonochromeLauncherIcon":
+   If android:roundIcon and android:icon are both in your manifest, you must
+   either remove the reference to android:roundIcon if it is not needed; or,
+   supply the monochrome icon in the drawable defined by the android:roundIcon
+   and android:icon attribute.
+
+   For example, if android:roundIcon and android:icon are both in the
+   manifest, a launcher might choose to use android:roundIcon over
+   android:icon to display the adaptive app icon. Therefore, your themed
+   application iconwill not show if your monochrome attribute is not also
+   specified in android:roundIcon.
+
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res: Warning: Missing density variation folders in src\main\res: drawable-hdpi, drawable-mdpi, drawable-xxhdpi [IconMissingDensityFolder]
+
+   Explanation for issues of type "IconMissingDensityFolder":
+   Icons will look best if a custom version is provided for each of the major
+   screen density classes (low, medium, high, extra-high, extra-extra-high).
+   This lint check identifies folders which are missing, such as
+   drawable-hdpi.
+
+   Low density is not really used much anymore, so this check ignores the ldpi
+   density. To force lint to include it, set the environment variable
+   ANDROID_LINT_INCLUDE_LDPI=true. For more information on current density
+   usage, see https://developer.android.com/about/dashboards
+
+   https://developer.android.com/guide/practices/screens_support.html
+
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\activity_admin_main.xml:51: Warning: Avoid using sizes smaller than 11sp: 10.5sp [SmallSp]
+                    android:textSize="10.5sp" />
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SmallSp":
+   Avoid using sizes smaller than 11sp.
+
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_orders.xml:76: Warning: Missing autofillHints attribute [Autofill]
+                    <EditText
+                     ~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_orders.xml:267: Warning: Missing autofillHints attribute [Autofill]
+        <EditText
+         ~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_tiffins.xml:51: Warning: Missing autofillHints attribute [Autofill]
+    <EditText
+     ~~~~~~~~
+
+   Explanation for issues of type "Autofill":
+   Specify an autofillHints attribute when targeting SDK version 26 or higher
+   or explicitly specify that the view is not important for autofill. Your app
+   can help an autofill service classify the data correctly by providing the
+   meaning of each view that could be autofillable, such as views representing
+   usernames, passwords, credit card fields, email addresses, etc.
+
+   The hints can have any value, but it is recommended to use predefined
+   values like 'username' for a username or 'creditCardNumber' for a credit
+   card number. For a list of all predefined autofill hint constants, see the
+   AUTOFILL_HINT_ constants in the View reference at
+   https://developer.android.com/reference/android/view/View.html.
+
+   You can mark a view unimportant for autofill by specifying an
+   importantForAutofill attribute on that view or a parent view. See
+   https://developer.android.com/reference/android/view/View.html#setImportant
+   ForAutofill(int).
+
+   https://developer.android.com/guide/topics/text/autofill.html
+
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\fragment\AdminControlFragment.java:186: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        tvRepoValue.setText(AdminPrefs.getGithubRepo(requireContext())
+                            ^
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\AdminMainActivity.java:165: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            tvLiveServiceBanner.setText("⚠️ Tap here to Allow Notification Bar Order Alerts");
+                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\AdminMainActivity.java:169: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            tvLiveServiceBanner.setText("🔕 Background Order Alerts Paused • Enable in Admin tab");
+                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\AdminMainActivity.java:173: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            tvLiveServiceBanner.setText("🚫 Kitchen CLOSED (Out of Service) • Alerts Active");
+                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\AdminMainActivity.java:177: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            tvLiveServiceBanner.setText("🔔 Live Order Notifications ON • Auto-Accepting Rajkot Orders");
+                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\adapter\AdminOrderAdapter.java:48: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        holder.tvOrderNo.setText("#" + o.orderNo + " • " + (o.createdAt != null ? o.createdAt : ""));
+                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\adapter\AdminOrderAdapter.java:49: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        holder.tvTotal.setText("₹" + o.totalAmount);
+                               ~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\adapter\AdminOrderAdapter.java:50: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        holder.tvCustomer.setText(o.customerName + " • +91 " + o.phone);
+                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\adapter\AdminOrderAdapter.java:50: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        holder.tvCustomer.setText(o.customerName + " • +91 " + o.phone);
+                                                   ~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\adapter\AdminOrderAdapter.java:52: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        holder.tvAddress.setText("📍 " + o.address);
+                                 ~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\adapter\AdminOrderAdapter.java:53: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        holder.tvStatus.setText("Status: " + o.status);
+                                ~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\adapter\AdminOrderAdapter.java:53: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        holder.tvStatus.setText("Status: " + o.status);
+                                ~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\fragment\AdminOrdersFragment.java:105: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                etClosedNotice.setText("Sorry, we are temporarily out of service. Please check back soon!"));
+                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\fragment\AdminOrdersFragment.java:107: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                etClosedNotice.setText("High order rush right now — back online in ~30 minutes!"));
+                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\fragment\AdminOrdersFragment.java:109: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                etClosedNotice.setText("Kitchen closed for today. Opens tomorrow at 7:30 AM!"));
+                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\fragment\AdminOrdersFragment.java:142: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            tvKitchenTitle.setText("🟢 Kitchen is OPEN (Auto-Accepting)");
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\fragment\AdminOrdersFragment.java:146: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            tvKitchenTitle.setText("🔴 CLOSED (Out of Service Banner ON)");
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\fragment\AdminOrdersFragment.java:188: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        tvSales.setText("₹" + stats.orderRevenue);
+                        ~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\adapter\AdminTiffinAdapter.java:46: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        holder.tvPassId.setText("#" + t.passId + " • " + t.customerName);
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\adapter\AdminTiffinAdapter.java:47: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        holder.tvPrice.setText("₹" + t.monthlyPrice + "/mo");
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\adapter\AdminTiffinAdapter.java:47: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        holder.tvPrice.setText("₹" + t.monthlyPrice + "/mo");
+                                                      ~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\adapter\AdminTiffinAdapter.java:48: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        holder.tvPlan.setText(t.planName + " • " + t.mealStyle + " (" + t.duration + ")");
+                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\adapter\AdminTiffinAdapter.java:49: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        holder.tvCustomer.setText("Customer: " + t.customerName + " • +91 " + t.phone);
+                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\adapter\AdminTiffinAdapter.java:49: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        holder.tvCustomer.setText("Customer: " + t.customerName + " • +91 " + t.phone);
+                                  ~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\adapter\AdminTiffinAdapter.java:49: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        holder.tvCustomer.setText("Customer: " + t.customerName + " • +91 " + t.phone);
+                                                                  ~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\adapter\AdminTiffinAdapter.java:50: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        holder.tvAddr.setText("📍 " + t.address + " • Starts " + t.startDate);
+                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\adapter\AdminTiffinAdapter.java:50: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        holder.tvAddr.setText("📍 " + t.address + " • Starts " + t.startDate);
+                                                  ~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\adapter\AdminTiffinAdapter.java:51: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        holder.tvStatus.setText("✅ " + t.status);
+                                ~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\fragment\AdminTiffinsFragment.java:82: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        tvSummary.setText(stats.totalTiffins + " Active Passes • ₹" + stats.tiffinRevenue + "/mo");
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\fragment\AdminTiffinsFragment.java:82: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        tvSummary.setText(stats.totalTiffins + " Active Passes • ₹" + stats.tiffinRevenue + "/mo");
+                                               ~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\java\com\dailybite\admin\fragment\AdminTiffinsFragment.java:82: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        tvSummary.setText(stats.totalTiffins + " Active Passes • ₹" + stats.tiffinRevenue + "/mo");
+                                                                                            ~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\activity_admin_main.xml:26: Warning: Hardcoded string "DailyBite Admin", should use @string resource [HardcodedText]
+                android:contentDescription="DailyBite Admin"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\activity_admin_main.xml:41: Warning: Hardcoded string "DailyBite Admin", should use @string resource [HardcodedText]
+                    android:text="DailyBite Admin"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\activity_admin_main.xml:49: Warning: Hardcoded string "RAJKOT OWNER CONSOLE • LIVE", should use @string resource [HardcodedText]
+                    android:text="RAJKOT OWNER CONSOLE • LIVE"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\activity_admin_main.xml:62: Warning: Hardcoded string "🔄 Sync", should use @string resource [HardcodedText]
+                android:text="🔄 Sync"
+                ~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\activity_admin_main.xml:74: Warning: Hardcoded string "🔒 Lock", should use @string resource [HardcodedText]
+                android:text="🔒 Lock"
+                ~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\activity_admin_main.xml:89: Warning: Hardcoded string "🔔 Live Order Notifications ACTIVE • Waiting for Rajkot orders", should use @string resource [HardcodedText]
+            android:text="🔔 Live Order Notifications ACTIVE • Waiting for Rajkot orders"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\activity_admin_pin.xml:19: Warning: Hardcoded string "DailyBite Admin Logo", should use @string resource [HardcodedText]
+            android:contentDescription="DailyBite Admin Logo"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\activity_admin_pin.xml:29: Warning: Hardcoded string "OWNER ACCESS ONLY", should use @string resource [HardcodedText]
+            android:text="OWNER ACCESS ONLY"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\activity_admin_pin.xml:39: Warning: Hardcoded string "DailyBite Admin", should use @string resource [HardcodedText]
+            android:text="DailyBite Admin"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\activity_admin_pin.xml:49: Warning: Hardcoded string "Enter your private Admin PIN to view live Rajkot orders & kitchen controls", should use @string resource [HardcodedText]
+            android:text="Enter your private Admin PIN to view live Rajkot orders &amp; kitchen controls"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\activity_admin_pin.xml:72: Warning: Hardcoded string "Enter Admin Security PIN", should use @string resource [HardcodedText]
+                    android:hint="Enter Admin Security PIN"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\activity_admin_pin.xml:94: Warning: Hardcoded string "🔓  Unlock Admin Console", should use @string resource [HardcodedText]
+                    android:text="🔓  Unlock Admin Console"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\activity_admin_pin.xml:105: Warning: Hardcoded string "Initial PIN: 2026 (Change it immediately inside the Admin tab)", should use @string resource [HardcodedText]
+                    android:text="Initial PIN: 2026 (Change it immediately inside the Admin tab)"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\menu\admin_bottom_nav.xml:6: Warning: Hardcoded string "Orders", should use @string resource [HardcodedText]
+        android:title="Orders" />
+        ~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\menu\admin_bottom_nav.xml:10: Warning: Hardcoded string "Tiffins", should use @string resource [HardcodedText]
+        android:title="Tiffins" />
+        ~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\menu\admin_bottom_nav.xml:14: Warning: Hardcoded string "Records", should use @string resource [HardcodedText]
+        android:title="Records" />
+        ~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\menu\admin_bottom_nav.xml:18: Warning: Hardcoded string "Admin", should use @string resource [HardcodedText]
+        android:title="Admin" />
+        ~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_control.xml:18: Warning: Hardcoded string "Admin Security & GitHub Control", should use @string resource [HardcodedText]
+            android:text="Admin Security &amp; GitHub Control"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_control.xml:42: Warning: Hardcoded string "LIVE ORDER NOTIFICATIONS", should use @string resource [HardcodedText]
+                    android:text="LIVE ORDER NOTIFICATIONS"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_control.xml:52: Warning: Hardcoded string "24/7 Background Order ListenernSound & Heads-Up notification when any user orders", should use @string resource [HardcodedText]
+                    android:text="24/7 Background Order Listener\nSound &amp; Heads-Up notification when any user orders"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_control.xml:63: Warning: Hardcoded string "🔔  Send Test Order Notification", should use @string resource [HardcodedText]
+                    android:text="🔔  Send Test Order Notification"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_control.xml:89: Warning: Hardcoded string "OWNER PIN LOCK", should use @string resource [HardcodedText]
+                    android:text="OWNER PIN LOCK"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_control.xml:100: Warning: Hardcoded string "🔑  Change Secret Admin PIN", should use @string resource [HardcodedText]
+                    android:text="🔑  Change Secret Admin PIN"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_control.xml:115: Warning: Hardcoded string "🔒  Lock Admin Console Now", should use @string resource [HardcodedText]
+                    android:text="🔒  Lock Admin Console Now"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_control.xml:142: Warning: Hardcoded string "GITHUB LIVE SYNC & RELEASES (ADMIN ONLY)", should use @string resource [HardcodedText]
+                    android:text="GITHUB LIVE SYNC &amp; RELEASES (ADMIN ONLY)"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_control.xml:165: Warning: Hardcoded string "🔗  GitHub Repository", should use @string resource [HardcodedText]
+                            android:text="🔗  GitHub Repository"
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_control.xml:175: Warning: Hardcoded string "ytmikeyv4-a11y/DailyBite (main)", should use @string resource [HardcodedText]
+                            android:text="ytmikeyv4-a11y/DailyBite (main)"
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_control.xml:183: Warning: Hardcoded string "Edit", should use @string resource [HardcodedText]
+                        android:text="Edit"
+                        ~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_control.xml:200: Warning: Hardcoded string "🌐  Open GitHub Releases Page", should use @string resource [HardcodedText]
+                    android:text="🌐  Open GitHub Releases Page"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_control.xml:215: Warning: Hardcoded string "⬇️  Check for DailyBite Admin Update (GitHub)", should use @string resource [HardcodedText]
+                    android:text="⬇️  Check for DailyBite Admin Update (GitHub)"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_orders.xml:45: Warning: Hardcoded string "STORE AVAILABILITY", should use @string resource [HardcodedText]
+                            android:text="STORE AVAILABILITY"
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_orders.xml:55: Warning: Hardcoded string "🟢 Kitchen is OPEN (Auto-Accepting)", should use @string resource [HardcodedText]
+                            android:text="🟢 Kitchen is OPEN (Auto-Accepting)"
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_orders.xml:81: Warning: Hardcoded string "Out of service message shown to customers...", should use @string resource [HardcodedText]
+                        android:hint="Out of service message shown to customers..."
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_orders.xml:86: Warning: Hardcoded string "Sorry, we are temporarily out of service. Please check back soon!", should use @string resource [HardcodedText]
+                        android:text="Sorry, we are temporarily out of service. Please check back soon!"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_orders.xml:109: Warning: Hardcoded string "Temporarily Out of Service", should use @string resource [HardcodedText]
+                                android:text="Temporarily Out of Service"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_orders.xml:121: Warning: Hardcoded string "High Rush • Back in 30m", should use @string resource [HardcodedText]
+                                android:text="High Rush • Back in 30m"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_orders.xml:132: Warning: Hardcoded string "Closed for Today", should use @string resource [HardcodedText]
+                                android:text="Closed for Today"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_orders.xml:145: Warning: Hardcoded string "📡  Update Live Status on Customer Apps", should use @string resource [HardcodedText]
+                        android:text="📡  Update Live Status on Customer Apps"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_orders.xml:181: Warning: Hardcoded string "0", should use @string resource [HardcodedText]
+                        android:text="0"
+                        ~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_orders.xml:189: Warning: Hardcoded string "Orders", should use @string resource [HardcodedText]
+                        android:text="Orders"
+                        ~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_orders.xml:216: Warning: Hardcoded string "0", should use @string resource [HardcodedText]
+                        android:text="0"
+                        ~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_orders.xml:224: Warning: Hardcoded string "Active", should use @string resource [HardcodedText]
+                        android:text="Active"
+                        ~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_orders.xml:251: Warning: Hardcoded string "₹0", should use @string resource [HardcodedText]
+                        android:text="₹0"
+                        ~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_orders.xml:259: Warning: Hardcoded string "Sales", should use @string resource [HardcodedText]
+                        android:text="Sales"
+                        ~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_orders.xml:273: Warning: Hardcoded string "🔍  Search Order #, Name, Mobile or Hostel...", should use @string resource [HardcodedText]
+            android:hint="🔍  Search Order #, Name, Mobile or Hostel..."
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_orders.xml:298: Warning: Hardcoded string "All Orders", should use @string resource [HardcodedText]
+                    android:text="All Orders" />
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_orders.xml:305: Warning: Hardcoded string "Auto-Accepted", should use @string resource [HardcodedText]
+                    android:text="Auto-Accepted" />
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_orders.xml:312: Warning: Hardcoded string "Out for Delivery", should use @string resource [HardcodedText]
+                    android:text="Out for Delivery" />
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_orders.xml:319: Warning: Hardcoded string "Delivered", should use @string resource [HardcodedText]
+                    android:text="Delivered" />
+                    ~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_orders.xml:329: Warning: Hardcoded string "No customer orders received yet.nWhen a user places an order on DailyBite, it auto-accepts here with a live notification!", should use @string resource [HardcodedText]
+            android:text="No customer orders received yet.\nWhen a user places an order on DailyBite, it auto-accepts here with a live notification!"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_records.xml:18: Warning: Hardcoded string "📋 Complete History & Records", should use @string resource [HardcodedText]
+            android:text="📋 Complete History &amp; Records"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_records.xml:27: Warning: Hardcoded string "Permanent Admin SQLite ledger of all Rajkot doorstep & tiffin orders", should use @string resource [HardcodedText]
+            android:text="Permanent Admin SQLite ledger of all Rajkot doorstep &amp; tiffin orders"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_records.xml:49: Warning: Hardcoded string "FINANCIAL & ORDER LEDGER", should use @string resource [HardcodedText]
+                    android:text="FINANCIAL &amp; ORDER LEDGER"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_records.xml:60: Warning: Hardcoded string "Loading records...", should use @string resource [HardcodedText]
+                    android:text="Loading records..."
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_records.xml:73: Warning: Hardcoded string "📤  Share / Export Full Records Report", should use @string resource [HardcodedText]
+            android:text="📤  Share / Export Full Records Report"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_records.xml:85: Warning: Hardcoded string "🗑️  Clear Admin Local History", should use @string resource [HardcodedText]
+            android:text="🗑️  Clear Admin Local History"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_tiffins.xml:32: Warning: Hardcoded string "ACTIVE MONTHLY TIFFIN PASSES", should use @string resource [HardcodedText]
+                    android:text="ACTIVE MONTHLY TIFFIN PASSES"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_tiffins.xml:43: Warning: Hardcoded string "0 Active Passes • ₹0/mo", should use @string resource [HardcodedText]
+                    android:text="0 Active Passes • ₹0/mo"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_tiffins.xml:57: Warning: Hardcoded string "🔍  Search Pass #, Name, Plan or Mobile...", should use @string resource [HardcodedText]
+        android:hint="🔍  Search Pass #, Name, Plan or Mobile..."
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\fragment_admin_tiffins.xml:69: Warning: Hardcoded string "No Monthly Tiffin subscriptions yet.nSubscriptions from customer phones appear here automatically.", should use @string resource [HardcodedText]
+        android:text="No Monthly Tiffin subscriptions yet.\nSubscriptions from customer phones appear here automatically."
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\item_admin_order.xml:28: Warning: Hardcoded string "#DB000000", should use @string resource [HardcodedText]
+                android:text="#DB000000"
+                ~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\item_admin_order.xml:38: Warning: Hardcoded string "₹0", should use @string resource [HardcodedText]
+                android:text="₹0"
+                ~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\item_admin_order.xml:49: Warning: Hardcoded string "Customer • +91 9999999999", should use @string resource [HardcodedText]
+            android:text="Customer • +91 9999999999"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\item_admin_order.xml:59: Warning: Hardcoded string "1x Gujarati Thali", should use @string resource [HardcodedText]
+            android:text="1x Gujarati Thali"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\item_admin_order.xml:68: Warning: Hardcoded string "📍 Rajkot Address", should use @string resource [HardcodedText]
+            android:text="📍 Rajkot Address"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\item_admin_order.xml:80: Warning: Hardcoded string "✅ Auto-Accepted • Preparing (~30 min)", should use @string resource [HardcodedText]
+            android:text="✅ Auto-Accepted • Preparing (~30 min)"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\item_admin_order.xml:100: Warning: Hardcoded string "📞 Call", should use @string resource [HardcodedText]
+                android:text="📞 Call"
+                ~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\item_admin_order.xml:113: Warning: Hardcoded string "🛵 Out for Delivery", should use @string resource [HardcodedText]
+                android:text="🛵 Out for Delivery"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\item_admin_order.xml:125: Warning: Hardcoded string "✅ Delivered", should use @string resource [HardcodedText]
+                android:text="✅ Delivered"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\item_admin_tiffin.xml:28: Warning: Hardcoded string "#DBT000000", should use @string resource [HardcodedText]
+                android:text="#DBT000000"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\item_admin_tiffin.xml:38: Warning: Hardcoded string "₹4200/mo", should use @string resource [HardcodedText]
+                android:text="₹4200/mo"
+                ~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\item_admin_tiffin.xml:49: Warning: Hardcoded string "Daily Complete Tiffin • Daily Mix", should use @string resource [HardcodedText]
+            android:text="Daily Complete Tiffin • Daily Mix"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\item_admin_tiffin.xml:59: Warning: Hardcoded string "Customer • +91 9999999999", should use @string resource [HardcodedText]
+            android:text="Customer • +91 9999999999"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\item_admin_tiffin.xml:68: Warning: Hardcoded string "📍 Address • Starts Tomorrow", should use @string resource [HardcodedText]
+            android:text="📍 Address • Starts Tomorrow"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\item_admin_tiffin.xml:84: Warning: Hardcoded string "Active Monthly Pass (Auto-Confirmed)", should use @string resource [HardcodedText]
+                android:text="Active Monthly Pass (Auto-Confirmed)"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Alan Thomas\Desktop\My Projects\DailyBite\admin\src\main\res\layout\item_admin_tiffin.xml:96: Warning: Hardcoded string "📞 Call Customer", should use @string resource [HardcodedText]
+                android:text="📞 Call Customer"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "HardcodedText":
+   Hardcoding text attributes directly in layout files is bad for several
+   reasons:
+
+   * When creating configuration variations (for example for landscape or
+   portrait) you have to repeat the actual text (and keep it up to date when
+   making changes)
+
+   * The application cannot be translated to other languages by just adding
+   new translations for existing string resources.
+
+   There are quickfixes to automatically extract this hardcoded string into a
+   resource lookup.
+
+0 errors, 139 warnings

@@ -15,4 +15,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "DailyBite"
-include(":app")
+include(":shared", ":app", ":admin")

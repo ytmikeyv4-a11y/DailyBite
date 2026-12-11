@@ -23,6 +23,10 @@ public final class SettingsPrefs {
     private static final String KEY_GH_REPO = "github_repo";
     private static final String KEY_GH_BRANCH = "github_branch";
     private static final String KEY_AUTO_SYNC = "github_auto_sync";
+    private static final String KEY_STORE_OPEN = "store_open";
+    private static final String KEY_STORE_CLOSED_MSG = "store_closed_msg";
+    private static final String KEY_STORE_UPDATED_AT = "store_updated_at";
+    private static final String KEY_STATUS_LAST_SYNC_SEC = "status_last_sync_sec";
 
     public static final String DEFAULT_GITHUB_REPO = "ytmikeyv4-a11y/DailyBite";
     public static final String DEFAULT_GITHUB_BRANCH = "main";
@@ -150,5 +154,34 @@ public final class SettingsPrefs {
 
     public static void setAutoSyncEnabled(Context context, boolean enabled) {
         prefs(context).edit().putBoolean(KEY_AUTO_SYNC, enabled).apply();
+    }
+
+    public static boolean isStoreOpen(Context context) {
+        return prefs(context).getBoolean(KEY_STORE_OPEN, true);
+    }
+
+    public static String getStoreClosedMessage(Context context) {
+        return prefs(context).getString(KEY_STORE_CLOSED_MSG,
+                "Sorry, we are temporarily out of service. Please check back soon!");
+    }
+
+    public static void saveStoreStatus(Context context, boolean open, String message, long updatedAt) {
+        long prev = prefs(context).getLong(KEY_STORE_UPDATED_AT, 0L);
+        if (updatedAt < prev) return;
+        prefs(context).edit()
+                .putBoolean(KEY_STORE_OPEN, open)
+                .putString(KEY_STORE_CLOSED_MSG, message != null && !message.trim().isEmpty()
+                        ? message.trim()
+                        : "Sorry, we are temporarily out of service. Please check back soon!")
+                .putLong(KEY_STORE_UPDATED_AT, updatedAt)
+                .apply();
+    }
+
+    public static long getLastStatusSyncSec(Context context) {
+        return prefs(context).getLong(KEY_STATUS_LAST_SYNC_SEC, 0L);
+    }
+
+    public static void setLastStatusSyncSec(Context context, long epochSec) {
+        prefs(context).edit().putLong(KEY_STATUS_LAST_SYNC_SEC, epochSec).apply();
     }
 }

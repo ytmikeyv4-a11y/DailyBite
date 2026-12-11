@@ -30,7 +30,7 @@ public class SettingsFragment extends Fragment {
 
     private LinearLayout llLoggedOutBox, llLoggedInBox;
     private TextView tvAvatarLetter, tvProfileName, tvProfileContact, tvProfileAddress;
-    private TextView tvSavedAddressValue, tvPaymentValue, tvGithubRepoValue;
+    private TextView tvSavedAddressValue, tvPaymentValue;
 
     @Nullable
     @Override
@@ -53,7 +53,6 @@ public class SettingsFragment extends Fragment {
         tvProfileAddress = view.findViewById(R.id.tvProfileAddress);
         tvSavedAddressValue = view.findViewById(R.id.tvSavedAddressValue);
         tvPaymentValue = view.findViewById(R.id.tvPaymentValue);
-        tvGithubRepoValue = view.findViewById(R.id.tvGithubRepoValue);
 
         view.findViewById(R.id.btnSettingsLogin).setOnClickListener(v -> activity.openAuth());
         view.findViewById(R.id.btnEditProfile).setOnClickListener(v -> showEditProfileDialog());
@@ -83,9 +82,8 @@ public class SettingsFragment extends Fragment {
         bindSwitch(view, R.id.swAutoSync,
                 SettingsPrefs.isAutoSyncEnabled(requireContext()),
                 checked -> SettingsPrefs.setAutoSyncEnabled(requireContext(), checked));
-        view.findViewById(R.id.rowGithubRepo).setOnClickListener(v -> showEditGithubRepoDialog(activity));
         view.findViewById(R.id.rowSyncMenuNow).setOnClickListener(v -> {
-            Toast.makeText(requireContext(), "Syncing live menu from GitHub...", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), "Refreshing DailyBite menu...", Toast.LENGTH_SHORT).show();
             GitHubSyncManager.syncLiveMenu(requireContext(), activity.getDbHelper(), false, null);
         });
         view.findViewById(R.id.rowCheckUpdate).setOnClickListener(v ->
@@ -150,39 +148,6 @@ public class SettingsFragment extends Fragment {
                 : "Tap to set or verify via Rajkot GPS");
         tvSavedAddressValue.setText(displayAddr);
         tvPaymentValue.setText(SettingsPrefs.getDefaultPayment(requireContext()));
-        tvGithubRepoValue.setText(SettingsPrefs.getGithubRepo(requireContext())
-                + " (" + SettingsPrefs.getGithubBranch(requireContext()) + ")");
-    }
-
-    private void showEditGithubRepoDialog(MainActivity activity) {
-        LinearLayout box = new LinearLayout(requireContext());
-        box.setOrientation(LinearLayout.VERTICAL);
-        int pad = (int) (18 * getResources().getDisplayMetrics().density);
-        box.setPadding(pad, pad, pad, pad);
-
-        EditText etRepo = new EditText(requireContext());
-        etRepo.setHint("username/DailyBite");
-        etRepo.setText(SettingsPrefs.getGithubRepo(requireContext()));
-        box.addView(etRepo);
-
-        EditText etBranch = new EditText(requireContext());
-        etBranch.setHint("Branch (e.g. main)");
-        etBranch.setText(SettingsPrefs.getGithubBranch(requireContext()));
-        box.addView(etBranch);
-
-        new AlertDialog.Builder(requireContext())
-                .setTitle("Configure GitHub Repo")
-                .setMessage("Enter your GitHub repository (owner/repo) hosting menu.json and version.json:")
-                .setView(box)
-                .setNegativeButton("Cancel", null)
-                .setPositiveButton("Save", (d, w) -> {
-                    SettingsPrefs.setGithubRepo(requireContext(),
-                            etRepo.getText().toString(),
-                            etBranch.getText().toString());
-                    refreshUi(activity);
-                    Toast.makeText(requireContext(), "✅ GitHub repo updated", Toast.LENGTH_SHORT).show();
-                })
-                .show();
     }
 
     private void showEditProfileDialog() {

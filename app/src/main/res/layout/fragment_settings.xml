@@ -484,7 +484,7 @@
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- 5. GitHub Live Sync & Auto-Update Card -->
+        <!-- 5. Menu & App Updates Card (No GitHub details exposed to Customers) -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -503,64 +503,17 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:letterSpacing="0.1"
-                    android:text="GITHUB LIVE SYNC &amp; AUTO-UPDATE"
+                    android:text="MENU &amp; APP UPDATES"
                     android:textColor="@color/yolk_deep"
                     android:textSize="11sp"
                     android:textStyle="bold" />
-
-                <LinearLayout
-                    android:id="@+id/rowGithubRepo"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingVertical="4dp">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="🔗  GitHub Repository"
-                            android:textColor="@color/ink"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvGithubRepoValue"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="ytmikeyv4-a11y/DailyBite (main)"
-                            android:textColor="@color/muted"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Edit"
-                        android:textColor="@color/yolk_deep"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginVertical="8dp"
-                    android:background="#15000000" />
 
                 <androidx.appcompat.widget.SwitchCompat
                     android:id="@+id/swAutoSync"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Auto-Sync Menu &amp; Updates on Launch\nFetch menu.json &amp; version.json automatically"
+                    android:layout_marginTop="10dp"
+                    android:text="Auto-Refresh Menu &amp; App Updates\nKeep dishes and app features up to date"
                     android:textColor="@color/ink"
                     android:textSize="13sp" />
 
@@ -575,7 +528,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:paddingVertical="8dp"
-                    android:text="🔄  Sync Live Menu from GitHub Now"
+                    android:text="🔄  Refresh Latest Menu"
                     android:textColor="@color/ink"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -590,7 +543,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:paddingVertical="8dp"
-                    android:text="⬇️  Check for App Updates (GitHub Releases)"
+                    android:text="⬇️  Check for App Updates"
                     android:textColor="@color/green_active"
                     android:textSize="14sp"
                     android:textStyle="bold" />

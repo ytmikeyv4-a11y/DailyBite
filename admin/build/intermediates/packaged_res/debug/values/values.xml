@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:ns1="http://schemas.android.com/tools">
+    <color name="badge_red">#D0021B</color>
+    <color name="card_border">#2EF5A623</color>
+    <color name="champagne_gold">#FFE082</color>
+    <color name="cream">#FFFDF8</color>
+    <color name="emoji_bg">#FFF4DB</color>
+    <color name="green_active">#1E8E3E</color>
+    <color name="ink">#1A1A1A</color>
+    <color name="ink_soft">#3D3D3D</color>
+    <color name="launcher_obsidian">#060504</color>
+    <color name="mint_soft">#A7F3D0</color>
+    <color name="muted">#888888</color>
+    <color name="tiffin_burgundy">#431224</color>
+    <color name="tiffin_emerald">#123B2B</color>
+    <color name="white">#FFFFFF</color>
+    <color name="yolk">#F5A623</color>
+    <color name="yolk_deep">#D4841A</color>
+    <string name="app_name">DailyBite Admin</string>
+    <style name="Theme.DailyBite" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/yolk</item>
+        <item name="colorPrimaryVariant">@color/yolk_deep</item>
+        <item name="colorOnPrimary">@color/ink</item>
+        <item name="colorSecondary">@color/ink</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="android:windowBackground">@color/cream</item>
+        <item name="android:statusBarColor">@color/ink</item>
+        <item name="android:forceDarkAllowed" ns1:targetApi="q">false</item>
+    </style>
+    <style name="Theme.DailyBite.Splash" parent="Theme.DailyBite">
+        <item name="android:windowBackground">@color/ink</item>
+        <item name="android:statusBarColor">@color/ink</item>
+    </style>
+</resources>

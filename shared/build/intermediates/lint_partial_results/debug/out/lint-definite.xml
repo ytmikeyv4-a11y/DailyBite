@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.2.2" type="incidents">
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:shared*debug*MAIN*sourceProvider*0*javaDir*0}/com/dailybite/shared/net/AppUpdateHelper.java"
+            line="58"
+            column="48"
+            startOffset="2162"
+            endLine="58"
+            endColumn="59"
+            endOffset="2173"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:shared*debug*MAIN*sourceProvider*0*javaDir*0}/com/dailybite/shared/net/AppUpdateHelper.java"
+            line="109"
+            column="28"
+            startOffset="4941"
+            endLine="109"
+            endColumn="67"
+            endOffset="4980"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:shared*debug*MAIN*sourceProvider*0*javaDir*0}/com/dailybite/shared/net/AppUpdateHelper.java"
+            line="109"
+            column="28"
+            startOffset="4941"
+            endLine="109"
+            endColumn="42"
+            endOffset="4955"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:shared*debug*MAIN*sourceProvider*0*javaDir*0}/com/dailybite/shared/net/AppUpdateHelper.java"
+            line="109"
+            column="55"
+            startOffset="4968"
+            endLine="109"
+            endColumn="67"
+            endOffset="4980"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:shared*debug*MAIN*sourceProvider*0*javaDir*0}/com/dailybite/shared/net/AppUpdateHelper.java"
+            line="154"
+            column="52"
+            startOffset="6999"
+            endLine="154"
+            endColumn="86"
+            endOffset="7033"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:shared*debug*MAIN*sourceProvider*0*javaDir*0}/com/dailybite/shared/net/AppUpdateHelper.java"
+            line="154"
+            column="52"
+            startOffset="6999"
+            endLine="154"
+            endColumn="74"
+            endOffset="7021"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.appcompat:appcompat than 1.6.1 is available: 1.8.0">
+        <fix-replace
+            description="Change to 1.8.0"
+            family="Update versions"
+            oldString="1.6.1"
+            replacement="1.8.0"/>
+        <location
+            file="${:shared*projectDir}/build.gradle"
+            line="20"
+            column="20"
+            startOffset="321"
+            endLine="20"
+            endColumn="56"
+            endOffset="357"/>
+    </incident>
+
+</incidents>

@@ -1,6 +1,8 @@
 package com.dailybite.rajkot;
 
+import android.app.AlertDialog;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.TextView;
 
 import androidx.activity.OnBackPressedCallback;
@@ -19,12 +21,21 @@ import com.dailybite.rajkot.location.LocationHelper;
 import com.dailybite.rajkot.util.GitHubSyncManager;
 import com.dailybite.rajkot.util.MenuRefreshable;
 import com.dailybite.rajkot.util.SettingsPrefs;
+import com.dailybite.shared.model.CloudStatusUpdate;
+import com.dailybite.shared.model.CloudStoreStatus;
+import com.dailybite.shared.net.DailyBiteCloudClient;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class MainActivity extends AppCompatActivity {
 
+    private final ExecutorService cloudExecutor = Executors.newCachedThreadPool();
     private DailyBiteDbHelper dbHelper;
     private TextView tvTopCartBadge;
+    private TextView tvStoreClosedBanner;
     private BottomNavigationView bottomNav;
 
     /* Shared Rajkot GPS / Delivery Location state across tabs */
@@ -42,7 +53,9 @@ public class MainActivity extends AppCompatActivity {
 
         dbHelper = new DailyBiteDbHelper(this);
         tvTopCartBadge = findViewById(R.id.tvTopCartBadge);
+        tvStoreClosedBanner = findViewById(R.id.tvStoreClosedBanner);
         bottomNav = findViewById(R.id.bottomNav);
+        applyStoreStatusBanner(SettingsPrefs.isStoreOpen(this), SettingsPrefs.getStoreClosedMessage(this));
 
         tvTopCartBadge.setOnClickListener(v -> bottomNav.setSelectedItemId(R.id.nav_cart));
         findViewById(R.id.llTopBrand).setOnClickListener(v -> showHome());
@@ -100,6 +113,68 @@ public class MainActivity extends AppCompatActivity {
             }
         }
         refreshCartBadge();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        refreshCloudStateAsync();
+    }
+
+    public void refreshCloudStateAsync() {
+        cloudExecutor.execute(() -> {
+            CloudStoreStatus liveStatus = DailyBiteCloudClient.fetchLatestStoreStatus();
+            if (liveStatus != null) {
+                SettingsPrefs.saveStoreStatus(this, liveStatus.open, liveStatus.message, liveStatus.updatedAt);
+                runOnUiThread(() -> {
+                    if (!isFinishing() && !isDestroyed()) {
+                        applyStoreStatusBanner(liveStatus.open, liveStatus.message);
+                    }
+                });
+            }
+            List<CloudStatusUpdate> updates = DailyBiteCloudClient.pollStatusUpdates(0L);
+            for (CloudStatusUpdate u : updates) {
+                dbHelper.updateOrderStatusByOrderNo(u.orderNo, u.status);
+            }
+        });
+    }
+
+    public void applyStoreStatusBanner(boolean open, String message) {
+        if (tvStoreClosedBanner == null) return;
+        if (open) {
+            tvStoreClosedBanner.setVisibility(View.GONE);
+        } else {
+            String msg = (message != null && !message.trim().isEmpty())
+                    ? message.trim()
+                    : CloudStoreStatus.DEFAULT_CLOSED_MSG;
+            tvStoreClosedBanner.setText("🚫 " + msg);
+            tvStoreClosedBanner.setVisibility(View.VISIBLE);
+        }
+    }
+
+    public void checkStoreOpenBeforeOrder(Runnable onOpen, Runnable onClosed) {
+        cloudExecutor.execute(() -> {
+            CloudStoreStatus liveStatus = DailyBiteCloudClient.fetchLatestStoreStatus();
+            if (liveStatus != null) {
+                SettingsPrefs.saveStoreStatus(this, liveStatus.open, liveStatus.message, liveStatus.updatedAt);
+            }
+            boolean open = liveStatus != null ? liveStatus.open : SettingsPrefs.isStoreOpen(this);
+            String msg = liveStatus != null ? liveStatus.message : SettingsPrefs.getStoreClosedMessage(this);
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                applyStoreStatusBanner(open, msg);
+                if (open) {
+                    if (onOpen != null) onOpen.run();
+                } else {
+                    if (onClosed != null) onClosed.run();
+                    new AlertDialog.Builder(this)
+                            .setTitle("🚫 Temporarily Out of Service")
+                            .setMessage(msg)
+                            .setPositiveButton("OK", null)
+                            .show();
+                }
+            });
+        });
     }
 
     public void showHome() {

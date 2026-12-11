@@ -38,9 +38,14 @@ import com.dailybite.rajkot.db.DailyBiteDbHelper;
 import com.dailybite.rajkot.location.LocationHelper;
 import com.dailybite.rajkot.model.CartItem;
 import com.dailybite.rajkot.util.SettingsPrefs;
+import com.dailybite.shared.model.CloudOrderEvent;
+import com.dailybite.shared.net.DailyBiteCloudClient;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.Executors;
 
 public class CartFragment extends Fragment {
 
@@ -49,6 +54,7 @@ public class CartFragment extends Fragment {
     private TextView tvCartEmpty, tvGrandTotal, tvZoneStatus;
     private RecyclerView rvCart;
     private LinearLayout layoutCheckoutBox;
+    private Button btnConfirmOrder;
     private EditText etName, etPhone, etAddress;
     private List<CartItem> currentItems;
     private int currentTotal = 0;
@@ -81,7 +87,7 @@ public class CartFragment extends Fragment {
         etPhone = view.findViewById(R.id.etCartPhone);
         etAddress = view.findViewById(R.id.etCartAddress);
         Button btnGps = view.findViewById(R.id.btnCartLiveGps);
-        Button btnConfirmOrder = view.findViewById(R.id.btnConfirmOrder);
+        btnConfirmOrder = view.findViewById(R.id.btnConfirmOrder);
 
         rvCart.setLayoutManager(new LinearLayoutManager(requireContext()));
         adapter = new CartAdapter((item, delta) -> {
@@ -214,12 +220,60 @@ public class CartFragment extends Fragment {
             return;
         }
 
+        List<CartItem> snapshotItems = currentItems;
         int orderTotal = currentTotal;
-        String orderNo = dbHelper.placeOrder(name, phone, address, currentItems, orderTotal);
-        ((MainActivity) requireActivity()).refreshCartBadge();
-        loadCart();
+        btnConfirmOrder.setEnabled(false);
+        btnConfirmOrder.setText("Confirming with Kitchen...");
 
-        showThankYouModal(orderNo, orderTotal, address);
+        MainActivity activity = (MainActivity) requireActivity();
+        activity.checkStoreOpenBeforeOrder(() -> {
+            btnConfirmOrder.setEnabled(true);
+            btnConfirmOrder.setText("🛵 Confirm Doorstep Order");
+
+            if (snapshotItems == null || snapshotItems.isEmpty()) return;
+
+            StringBuilder summary = new StringBuilder();
+            for (int i = 0; i < snapshotItems.size(); i++) {
+                CartItem item = snapshotItems.get(i);
+                summary.append(item.qty).append("x ").append(item.name);
+                if (i < snapshotItems.size() - 1) summary.append(", ");
+            }
+
+            String orderNo = dbHelper.placeOrder(name, phone, address, snapshotItems, orderTotal);
+            activity.refreshCartBadge();
+            loadCart();
+
+            long nowMs = System.currentTimeMillis();
+            String nowStr = new SimpleDateFormat("dd MMM, hh:mm a", Locale.getDefault()).format(new Date(nowMs));
+            CloudOrderEvent event = new CloudOrderEvent(
+                    orderNo,
+                    name,
+                    phone,
+                    address,
+                    summary.toString(),
+                    orderTotal,
+                    "Auto-Accepted • Preparing (~30 min)",
+                    nowStr,
+                    nowMs
+            );
+            Executors.newSingleThreadExecutor().execute(() -> {
+                boolean sent = DailyBiteCloudClient.publishOrder(event);
+                if (!sent && isAdded()) {
+                    activity.runOnUiThread(() -> {
+                        if (isAdded()) {
+                            Toast.makeText(requireContext(),
+                                    "Saved locally; connect to internet to sync with Kitchen.",
+                                    Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                }
+            });
+
+            showThankYouModal(orderNo, orderTotal, address);
+        }, () -> {
+            btnConfirmOrder.setEnabled(true);
+            btnConfirmOrder.setText("🛵 Confirm Doorstep Order");
+        });
     }
 
     private void showThankYouModal(String orderNo, int orderTotal, String address) {

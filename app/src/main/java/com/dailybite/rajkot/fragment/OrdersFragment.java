@@ -16,8 +16,11 @@ import com.dailybite.rajkot.R;
 import com.dailybite.rajkot.db.DailyBiteDbHelper;
 import com.dailybite.rajkot.model.OrderRecord;
 import com.dailybite.rajkot.model.TiffinSubscription;
+import com.dailybite.shared.model.CloudStatusUpdate;
+import com.dailybite.shared.net.DailyBiteCloudClient;
 
 import java.util.List;
+import java.util.concurrent.Executors;
 
 public class OrdersFragment extends Fragment {
 
@@ -39,6 +42,30 @@ public class OrdersFragment extends Fragment {
         TextView tvNoTiffins = view.findViewById(R.id.tvNoTiffins);
         TextView tvNoOrders = view.findViewById(R.id.tvNoOrders);
 
+        renderRecords(dbHelper, containerTiffins, containerOrders, tvNoTiffins, tvNoOrders);
+
+        Executors.newSingleThreadExecutor().execute(() -> {
+            List<CloudStatusUpdate> updates = DailyBiteCloudClient.pollStatusUpdates(0L);
+            boolean anyChanged = false;
+            for (CloudStatusUpdate u : updates) {
+                if (dbHelper.updateOrderStatusByOrderNo(u.orderNo, u.status)) {
+                    anyChanged = true;
+                }
+            }
+            if (anyChanged && isAdded()) {
+                requireActivity().runOnUiThread(() -> {
+                    if (isAdded()) {
+                        containerTiffins.removeAllViews();
+                        containerOrders.removeAllViews();
+                        renderRecords(dbHelper, containerTiffins, containerOrders, tvNoTiffins, tvNoOrders);
+                    }
+                });
+            }
+        });
+    }
+
+    private void renderRecords(DailyBiteDbHelper dbHelper, LinearLayout containerTiffins,
+                               LinearLayout containerOrders, TextView tvNoTiffins, TextView tvNoOrders) {
         LayoutInflater inflater = LayoutInflater.from(requireContext());
 
         List<TiffinSubscription> tiffins = dbHelper.getAllTiffins();

@@ -1,0 +1,178 @@
+[
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/drawable_ic_nav_tiffin.xml.flat",
+        "source": "com.dailybite.admin-main-33:/drawable/ic_nav_tiffin.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/layout_fragment_admin_records.xml.flat",
+        "source": "com.dailybite.admin-main-33:/layout/fragment_admin_records.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/drawable_ic_nav_cart.xml.flat",
+        "source": "com.dailybite.admin-main-33:/drawable/ic_nav_cart.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/layout_activity_admin_pin.xml.flat",
+        "source": "com.dailybite.admin-main-33:/layout/activity_admin_pin.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/mipmap-hdpi_ic_launcher.png.flat",
+        "source": "com.dailybite.admin-main-33:/mipmap-hdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/drawable_ic_nav_orders.xml.flat",
+        "source": "com.dailybite.admin-main-33:/drawable/ic_nav_orders.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/drawable_bg_orbit_ring.xml.flat",
+        "source": "com.dailybite.admin-main-33:/drawable/bg_orbit_ring.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/mipmap-mdpi_ic_launcher_round.png.flat",
+        "source": "com.dailybite.admin-main-33:/mipmap-mdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/drawable_ic_stat_dailybite.xml.flat",
+        "source": "com.dailybite.admin-main-33:/drawable/ic_stat_dailybite.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/drawable_ic_settings.xml.flat",
+        "source": "com.dailybite.admin-main-33:/drawable/ic_settings.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/drawable_bg_auth_segment.xml.flat",
+        "source": "com.dailybite.admin-main-33:/drawable/bg_auth_segment.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/drawable_ic_nav_menu.xml.flat",
+        "source": "com.dailybite.admin-main-33:/drawable/ic_nav_menu.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/mipmap-hdpi_ic_launcher_round.png.flat",
+        "source": "com.dailybite.admin-main-33:/mipmap-hdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/mipmap-xxhdpi_ic_launcher_round.png.flat",
+        "source": "com.dailybite.admin-main-33:/mipmap-xxhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/mipmap-xxxhdpi_ic_launcher_round.png.flat",
+        "source": "com.dailybite.admin-main-33:/mipmap-xxxhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "com.dailybite.admin-main-33:/mipmap-xxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/layout_fragment_admin_control.xml.flat",
+        "source": "com.dailybite.admin-main-33:/layout/fragment_admin_control.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/mipmap-mdpi_ic_launcher.png.flat",
+        "source": "com.dailybite.admin-main-33:/mipmap-mdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/mipmap-xhdpi_ic_launcher_round.png.flat",
+        "source": "com.dailybite.admin-main-33:/mipmap-xhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/layout_item_admin_tiffin.xml.flat",
+        "source": "com.dailybite.admin-main-33:/layout/item_admin_tiffin.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/drawable_bg_input.xml.flat",
+        "source": "com.dailybite.admin-main-33:/drawable/bg_input.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/drawable_bg_btn_google.xml.flat",
+        "source": "com.dailybite.admin-main-33:/drawable/bg_btn_google.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.dailybite.admin-main-33:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/drawable_bg_yolk_dot.xml.flat",
+        "source": "com.dailybite.admin-main-33:/drawable/bg_yolk_dot.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/layout_fragment_admin_tiffins.xml.flat",
+        "source": "com.dailybite.admin-main-33:/layout/fragment_admin_tiffins.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/drawable_bg_thank_card.xml.flat",
+        "source": "com.dailybite.admin-main-33:/drawable/bg_thank_card.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/drawable_ic_nav_home.xml.flat",
+        "source": "com.dailybite.admin-main-33:/drawable/ic_nav_home.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/drawable_bg_btn_danger.xml.flat",
+        "source": "com.dailybite.admin-main-33:/drawable/bg_btn_danger.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "com.dailybite.admin-main-33:/mipmap-xxxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/layout_item_admin_order.xml.flat",
+        "source": "com.dailybite.admin-main-33:/layout/item_admin_order.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/layout_fragment_admin_orders.xml.flat",
+        "source": "com.dailybite.admin-main-33:/layout/fragment_admin_orders.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/mipmap-xxxhdpi_ic_launcher_foreground.png.flat",
+        "source": "com.dailybite.admin-main-33:/mipmap-xxxhdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/drawable_ic_nav_location.xml.flat",
+        "source": "com.dailybite.admin-main-33:/drawable/ic_nav_location.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "com.dailybite.admin-main-33:/mipmap-xhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/drawable_bg_eyebrow_pill.xml.flat",
+        "source": "com.dailybite.admin-main-33:/drawable/bg_eyebrow_pill.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/menu_admin_bottom_nav.xml.flat",
+        "source": "com.dailybite.admin-main-33:/menu/admin_bottom_nav.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/drawable-xhdpi_ic_brand_logo.png.flat",
+        "source": "com.dailybite.admin-main-33:/drawable-xhdpi/ic_brand_logo.png"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/xml_file_paths.xml.flat",
+        "source": "com.dailybite.admin-main-33:/xml/file_paths.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/drawable_bg_hero_halo.xml.flat",
+        "source": "com.dailybite.admin-main-33:/drawable/bg_hero_halo.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.dailybite.admin-main-33:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/drawable_bg_btn_outline_yolk.xml.flat",
+        "source": "com.dailybite.admin-main-33:/drawable/bg_btn_outline_yolk.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/drawable_bg_pill_yolk.xml.flat",
+        "source": "com.dailybite.admin-main-33:/drawable/bg_pill_yolk.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/layout_activity_admin_main.xml.flat",
+        "source": "com.dailybite.admin-main-33:/layout/activity_admin_main.xml"
+    },
+    {
+        "merged": "com.dailybite.admin-merged_res-32:/drawable_bg_pill_ink.xml.flat",
+        "source": "com.dailybite.admin-main-33:/drawable/bg_pill_ink.xml"
+    }
+]
