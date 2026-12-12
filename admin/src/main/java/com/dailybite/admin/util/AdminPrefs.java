@@ -17,6 +17,7 @@ public final class AdminPrefs {
     private static final String PREF_NAME = "dailybite_admin_prefs";
     private static final String KEY_OWNER_GMAIL = "admin_owner_gmail";
     private static final String KEY_OWNER_PASS_HASH = "admin_owner_pass_hash";
+    private static final String KEY_OWNER_MIGRATED_V119 = "admin_owner_migrated_v119";
     private static final String KEY_MAILER_SCRIPT_URL = "admin_mailer_script_url";
     private static final String KEY_STORE_OPEN = "admin_store_open";
     private static final String KEY_CLOSED_MSG = "admin_closed_msg";
@@ -26,13 +27,27 @@ public final class AdminPrefs {
     private static final String KEY_GH_REPO = "admin_gh_repo";
     private static final String KEY_GH_BRANCH = "admin_gh_branch";
 
+    public static final String DEFAULT_OWNER_GMAIL = "ytmikeyv4@gmail.com";
+    private static final String DEFAULT_OWNER_PASS_HASH =
+            "7de5ba68f742a197c99d1a82d542115b84914cd25c7de23d2aad72835debc0a9";
+    public static final String DEFAULT_MAILER_SCRIPT_URL =
+            "https://script.google.com/macros/s/AKfycbx_QoqcTxKd2uGssdAPYN5KqAOGyda2RYcYhI1shFZnXuUhtDlnqozigBAo78z2jsr8ew/exec";
     public static final String DEFAULT_GITHUB_REPO = "ytmikeyv4-a11y/DailyBite";
     public static final String DEFAULT_GITHUB_BRANCH = "main";
 
     private AdminPrefs() {}
 
     private static SharedPreferences prefs(Context context) {
-        return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
+        SharedPreferences p = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
+        if (!p.getBoolean(KEY_OWNER_MIGRATED_V119, false)) {
+            p.edit()
+                    .putString(KEY_OWNER_GMAIL, DEFAULT_OWNER_GMAIL)
+                    .putString(KEY_OWNER_PASS_HASH, DEFAULT_OWNER_PASS_HASH)
+                    .putString(KEY_MAILER_SCRIPT_URL, DEFAULT_MAILER_SCRIPT_URL)
+                    .putBoolean(KEY_OWNER_MIGRATED_V119, true)
+                    .apply();
+        }
+        return p;
     }
 
     public static boolean hasOwnerAccount(Context context) {
@@ -41,7 +56,7 @@ public final class AdminPrefs {
     }
 
     public static String getOwnerGmail(Context context) {
-        return prefs(context).getString(KEY_OWNER_GMAIL, "");
+        return prefs(context).getString(KEY_OWNER_GMAIL, DEFAULT_OWNER_GMAIL);
     }
 
     public static String getMaskedOwnerGmail(Context context) {
@@ -80,7 +95,7 @@ public final class AdminPrefs {
     }
 
     public static String getMailerScriptUrl(Context context) {
-        return prefs(context).getString(KEY_MAILER_SCRIPT_URL, "");
+        return prefs(context).getString(KEY_MAILER_SCRIPT_URL, DEFAULT_MAILER_SCRIPT_URL);
     }
 
     public static boolean hasMailerScriptUrl(Context context) {
