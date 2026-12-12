@@ -3,6 +3,8 @@ package com.dailybite.rajkot.util;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import com.dailybite.shared.util.AuthValidator;
+
 /**
  * Persists DailyBite user login session, saved Rajkot address, and app settings.
  */
@@ -39,6 +41,12 @@ public final class SettingsPrefs {
 
     public static boolean isLoggedIn(Context context) {
         return prefs(context).getBoolean(KEY_LOGGED_IN, false);
+    }
+
+    public static boolean hasValidSignedInSession(Context context) {
+        return isLoggedIn(context)
+                && AuthValidator.isValidGmail(getUserEmail(context))
+                && AuthValidator.isValidIndianMobile(getUserPhone(context));
     }
 
     public static void login(Context context, String name, String phone, String email, String address) {

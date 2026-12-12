@@ -1,6 +1,7 @@
 package com.dailybite.rajkot;
 
 import android.app.AlertDialog;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
@@ -24,7 +25,6 @@ import com.dailybite.rajkot.util.SettingsPrefs;
 import com.dailybite.shared.model.CloudStatusUpdate;
 import com.dailybite.shared.model.CloudStoreStatus;
 import com.dailybite.shared.net.DailyBiteCloudClient;
-import com.dailybite.shared.util.AuthValidator;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import java.util.List;
@@ -51,6 +51,9 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (redirectToAuthIfSignedOut()) {
+            return;
+        }
         setContentView(R.layout.activity_main);
 
         dbHelper = new DailyBiteDbHelper(this);
@@ -121,7 +124,21 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (redirectToAuthIfSignedOut()) {
+            return;
+        }
         refreshCloudStateAsync();
+    }
+
+    private boolean redirectToAuthIfSignedOut() {
+        if (SettingsPrefs.hasValidSignedInSession(this)) {
+            return false;
+        }
+        Intent intent = new Intent(this, AuthActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
+        return true;
     }
 
     public void refreshCloudStateThrottled() {
@@ -164,18 +181,17 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public boolean ensureSignedInForOrder() {
-        String email = AuthValidator.normalizeEmail(SettingsPrefs.getUserEmail(this));
-        String phone = AuthValidator.normalizeIndianMobile(SettingsPrefs.getUserPhone(this));
-        if (SettingsPrefs.isLoggedIn(this)
-                && AuthValidator.isValidGmail(email)
-                && AuthValidator.isValidIndianMobile(phone)) {
+        if (SettingsPrefs.hasValidSignedInSession(this)) {
             return true;
         }
         new AlertDialog.Builder(this)
                 .setTitle("🔐 Sign In Required to Order")
                 .setMessage("Please sign in with a valid @gmail.com address and 10-digit mobile number before placing any order or monthly tiffin subscription.")
                 .setNegativeButton("Cancel", null)
-                .setPositiveButton("Sign In Now", (d, w) -> openAuth())
+                .setPositiveButton("Sign In Now", (d, w) -> {
+                    SettingsPrefs.logout(this);
+                    redirectToAuthIfSignedOut();
+                })
                 .show();
         return false;
     }

@@ -11,6 +11,7 @@ import android.widget.ImageView;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.dailybite.rajkot.util.AssetImageLoader;
+import com.dailybite.rajkot.util.SettingsPrefs;
 
 public class SplashActivity extends AppCompatActivity {
 
@@ -33,7 +34,10 @@ public class SplashActivity extends AppCompatActivity {
         pulse.start();
 
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            startActivity(new Intent(SplashActivity.this, MainActivity.class));
+            Class<?> next = SettingsPrefs.hasValidSignedInSession(SplashActivity.this)
+                    ? MainActivity.class
+                    : AuthActivity.class;
+            startActivity(new Intent(SplashActivity.this, next));
             finish();
         }, 1600);
     }

@@ -23,6 +23,7 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
+import com.dailybite.rajkot.AuthActivity;
 import com.dailybite.rajkot.MainActivity;
 import com.dailybite.rajkot.R;
 import com.dailybite.rajkot.db.DailyBiteDbHelper;
@@ -45,6 +46,7 @@ public class AuthFragment extends Fragment {
 
     private boolean isSignUpMode = false;
     private DailyBiteDbHelper dbHelper;
+    private boolean ownsDbHelper = false;
 
     private TextView tabSignIn, tabSignUp, btnAuthSubmit, tvForgotPassword;
     private TextInputLayout tilName, tilEmail, tilPhone, tilPassword, tilAddress;
@@ -85,9 +87,6 @@ public class AuthFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        MainActivity activity = (MainActivity) requireActivity();
-        dbHelper = activity.getDbHelper();
-
         tabSignIn = view.findViewById(R.id.tabSignIn);
         tabSignUp = view.findViewById(R.id.tabSignUp);
         btnAuthSubmit = view.findViewById(R.id.btnAuthSubmit);
@@ -105,18 +104,46 @@ public class AuthFragment extends Fragment {
         etPassword = view.findViewById(R.id.etAuthPassword);
         etAddress = view.findViewById(R.id.etAuthAddress);
 
-        if (activity.hasVerifiedLocation && !activity.selectedAddress.isEmpty()) {
-            etAddress.setText(activity.selectedAddress);
+        View btnBack = view.findViewById(R.id.btnAuthBack);
+        if (getActivity() instanceof MainActivity) {
+            MainActivity activity = (MainActivity) getActivity();
+            dbHelper = activity.getDbHelper();
+            if (activity.hasVerifiedLocation && !activity.selectedAddress.isEmpty()) {
+                etAddress.setText(activity.selectedAddress);
+            }
+            btnBack.setVisibility(View.VISIBLE);
+            btnBack.setOnClickListener(v -> activity.openSettings());
+        } else {
+            dbHelper = new DailyBiteDbHelper(requireContext());
+            ownsDbHelper = true;
+            btnBack.setVisibility(View.GONE);
         }
 
-        view.findViewById(R.id.btnAuthBack).setOnClickListener(v -> activity.openSettings());
         tabSignIn.setOnClickListener(v -> setMode(false));
         tabSignUp.setOnClickListener(v -> setMode(true));
-        btnAuthSubmit.setOnClickListener(v -> submitEmailAuth(activity));
+        btnAuthSubmit.setOnClickListener(v -> submitEmailAuth());
         tvForgotPassword.setOnClickListener(v -> showForgotPasswordDialog());
         view.findViewById(R.id.btnGmailLogin).setOnClickListener(v -> startGmailSignIn());
 
         setMode(false);
+    }
+
+    private void completeAuthNavigation() {
+        if (getActivity() instanceof AuthActivity) {
+            ((AuthActivity) getActivity()).onAuthSuccess();
+        } else if (getActivity() instanceof MainActivity) {
+            ((MainActivity) getActivity()).openSettings();
+        }
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        if (ownsDbHelper && dbHelper != null) {
+            dbHelper.close();
+            dbHelper = null;
+            ownsDbHelper = false;
+        }
     }
 
     private void setMode(boolean signUp) {
@@ -155,7 +182,7 @@ public class AuthFragment extends Fragment {
         tilPassword.setError(null);
     }
 
-    private void submitEmailAuth(MainActivity activity) {
+    private void submitEmailAuth() {
         clearErrors();
 
         String email = AuthValidator.normalizeEmail(textOf(etEmail));
@@ -191,7 +218,7 @@ public class AuthFragment extends Fragment {
             }
             SettingsPrefs.login(requireContext(), name, phone, email, address, "EMAIL");
             Toast.makeText(requireContext(), "✅ Account created & signed in!", Toast.LENGTH_SHORT).show();
-            activity.openSettings();
+            completeAuthNavigation();
         } else {
             UserRecord existing = dbHelper.findUserByEmail(email);
             if (existing == null) {
@@ -215,7 +242,7 @@ public class AuthFragment extends Fragment {
             SettingsPrefs.login(requireContext(), authUser.name, authUser.phone,
                     authUser.email, authUser.address, authUser.authProvider);
             Toast.makeText(requireContext(), "✅ Welcome back, " + authUser.name + "!", Toast.LENGTH_SHORT).show();
-            activity.openSettings();
+            completeAuthNavigation();
         }
     }
 
@@ -246,7 +273,7 @@ public class AuthFragment extends Fragment {
             SettingsPrefs.login(requireContext(), existing.name, existing.phone,
                     existing.email, existing.address, "GMAIL");
             Toast.makeText(requireContext(), "✅ Signed in with Gmail (" + existing.email + ")", Toast.LENGTH_SHORT).show();
-            ((MainActivity) requireActivity()).openSettings();
+            completeAuthNavigation();
         } else {
             showGmailCompleteDialog(gmail, true);
         }
@@ -262,7 +289,6 @@ public class AuthFragment extends Fragment {
         TextInputEditText etGPhone = view.findViewById(R.id.etGmailPhone);
         TextInputEditText etGAddress = view.findViewById(R.id.etGmailAddress);
 
-        MainActivity activity = (MainActivity) requireActivity();
         if (!prefilledGmail.isEmpty()) {
             etGEmail.setText(prefilledGmail);
             if (lockEmail) {
@@ -274,8 +300,11 @@ public class AuthFragment extends Fragment {
                 etGName.setText(guess);
             }
         }
-        if (activity.hasVerifiedLocation && !activity.selectedAddress.isEmpty()) {
-            etGAddress.setText(activity.selectedAddress);
+        if (getActivity() instanceof MainActivity) {
+            MainActivity activity = (MainActivity) getActivity();
+            if (activity.hasVerifiedLocation && !activity.selectedAddress.isEmpty()) {
+                etGAddress.setText(activity.selectedAddress);
+            }
         }
 
         AlertDialog dialog = new AlertDialog.Builder(requireContext())
@@ -312,7 +341,7 @@ public class AuthFragment extends Fragment {
             SettingsPrefs.login(requireContext(), user.name, user.phone, user.email, user.address, "GMAIL");
             Toast.makeText(requireContext(), "✅ Signed in with Gmail!", Toast.LENGTH_SHORT).show();
             dialog.dismiss();
-            activity.openSettings();
+            completeAuthNavigation();
         }));
 
         dialog.show();
