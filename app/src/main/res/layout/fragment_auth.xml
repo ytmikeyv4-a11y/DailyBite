@@ -124,14 +124,14 @@
                         android:textSize="15sp" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Email (Strict Valid Email Required) -->
+                <!-- Gmail (Strict Valid @gmail.com Required) -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilAuthEmail"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:hint="Email Address (e.g. name@gmail.com)"
+                    android:hint="Valid Gmail Address (@gmail.com)"
                     app:boxStrokeColor="@color/ink">
 
                     <com.google.android.material.textfield.TextInputEditText

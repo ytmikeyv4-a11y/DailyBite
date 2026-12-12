@@ -185,8 +185,8 @@ public class SettingsFragment extends Fragment {
                 Toast.makeText(requireContext(), "Enter your valid full name.", Toast.LENGTH_SHORT).show();
                 return;
             }
-            if (!AuthValidator.isValidEmail(email)) {
-                Toast.makeText(requireContext(), "Enter a valid email address (e.g. name@gmail.com).", Toast.LENGTH_SHORT).show();
+            if (!AuthValidator.isValidGmail(email)) {
+                Toast.makeText(requireContext(), "Enter a valid @gmail.com address.", Toast.LENGTH_SHORT).show();
                 return;
             }
             if (!AuthValidator.isValidIndianMobile(phone)) {

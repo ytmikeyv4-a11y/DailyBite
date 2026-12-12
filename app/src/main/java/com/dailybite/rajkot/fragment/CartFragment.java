@@ -40,6 +40,7 @@ import com.dailybite.rajkot.model.CartItem;
 import com.dailybite.rajkot.util.SettingsPrefs;
 import com.dailybite.shared.model.CloudOrderEvent;
 import com.dailybite.shared.net.DailyBiteCloudClient;
+import com.dailybite.shared.util.AuthValidator;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -206,17 +207,24 @@ public class CartFragment extends Fragment {
     private void confirmDoorstepOrder() {
         if (currentItems == null || currentItems.isEmpty()) return;
 
+        MainActivity activity = (MainActivity) requireActivity();
+        if (!activity.ensureSignedInForOrder()) return;
+
         if (gpsVerified && !insideRajkot) {
             Toast.makeText(requireContext(), "Service Not Available — Outside Rajkot!", Toast.LENGTH_LONG).show();
             return;
         }
 
         String name = etName.getText().toString().trim();
-        String phone = etPhone.getText().toString().trim();
+        String phone = AuthValidator.normalizeIndianMobile(etPhone.getText().toString());
         String address = etAddress.getText().toString().trim();
 
-        if (name.isEmpty() || phone.isEmpty() || address.isEmpty()) {
-            Toast.makeText(requireContext(), "Please enter name, mobile & Rajkot delivery address", Toast.LENGTH_SHORT).show();
+        if (name.length() < 2 || address.isEmpty()) {
+            Toast.makeText(requireContext(), "Please enter your name and Rajkot delivery address", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (!AuthValidator.isValidIndianMobile(phone)) {
+            Toast.makeText(requireContext(), "Please enter a valid 10-digit Indian mobile number", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -225,7 +233,6 @@ public class CartFragment extends Fragment {
         btnConfirmOrder.setEnabled(false);
         btnConfirmOrder.setText("Confirming with Kitchen...");
 
-        MainActivity activity = (MainActivity) requireActivity();
         activity.checkStoreOpenBeforeOrder(() -> {
             btnConfirmOrder.setEnabled(true);
             btnConfirmOrder.setText("🛵 Confirm Doorstep Order");

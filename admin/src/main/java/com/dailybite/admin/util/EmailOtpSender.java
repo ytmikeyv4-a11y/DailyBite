@@ -105,6 +105,9 @@ public final class EmailOtpSender {
                 body = followGet(redirectUrl);
             } else if (code >= 200 && code < 300) {
                 body = readStream(conn.getInputStream());
+            } else if (code == HttpURLConnection.HTTP_UNAUTHORIZED || code == HttpURLConnection.HTTP_FORBIDDEN) {
+                return new SendResult(false,
+                        "Apps Script permission error (HTTP " + code + "). Set 'Who has access: Anyone' in Google Apps Script Manage deployments.");
             } else {
                 String err = readStream(conn.getErrorStream());
                 return new SendResult(false, "HTTP " + code + (err.isEmpty() ? "" : ": " + err));

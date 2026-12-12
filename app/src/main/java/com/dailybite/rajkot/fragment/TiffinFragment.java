@@ -26,8 +26,10 @@ import com.dailybite.rajkot.MainActivity;
 import com.dailybite.rajkot.R;
 import com.dailybite.rajkot.db.DailyBiteDbHelper;
 import com.dailybite.rajkot.location.LocationHelper;
+import com.dailybite.rajkot.util.SettingsPrefs;
 import com.dailybite.shared.model.CloudTiffinEvent;
 import com.dailybite.shared.net.DailyBiteCloudClient;
+import com.dailybite.shared.util.AuthValidator;
 
 import java.util.Locale;
 import java.util.concurrent.Executors;
@@ -108,6 +110,9 @@ public class TiffinFragment extends Fragment {
 
     private void showSubscribeDialog(String planName, int monthlyPrice, String duration) {
         MainActivity activity = (MainActivity) requireActivity();
+        if (!activity.ensureSignedInForOrder()) {
+            return;
+        }
         gpsVerified = activity.hasVerifiedLocation;
         insideRajkot = !activity.hasVerifiedLocation || activity.locationInsideRajkot;
 
@@ -125,6 +130,19 @@ public class TiffinFragment extends Fragment {
 
         activeAddressField = etAddress;
         activeStatusField = tvZoneStatus;
+
+        if (SettingsPrefs.isLoggedIn(requireContext())) {
+            if (etName.getText().toString().trim().isEmpty()) {
+                etName.setText(SettingsPrefs.getUserName(requireContext()));
+            }
+            if (etPhone.getText().toString().trim().isEmpty()) {
+                etPhone.setText(SettingsPrefs.getUserPhone(requireContext()));
+            }
+            if (etAddress.getText().toString().trim().isEmpty()
+                    && !SettingsPrefs.getDefaultAddress(requireContext()).isEmpty()) {
+                etAddress.setText(SettingsPrefs.getDefaultAddress(requireContext()));
+            }
+        }
 
         if (activity.hasVerifiedLocation) {
             if (activity.locationInsideRajkot && !activity.selectedAddress.isEmpty()) {
@@ -175,19 +193,27 @@ public class TiffinFragment extends Fragment {
         dialog.setOnShowListener(d -> {
             Button positive = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
             positive.setOnClickListener(v -> {
+                if (!activity.ensureSignedInForOrder()) {
+                    dialog.dismiss();
+                    return;
+                }
                 if (gpsVerified && !insideRajkot) {
                     Toast.makeText(requireContext(), "Service Not Available — Outside Rajkot!", Toast.LENGTH_LONG).show();
                     return;
                 }
 
                 String name = etName.getText().toString().trim();
-                String phone = etPhone.getText().toString().trim();
+                String phone = AuthValidator.normalizeIndianMobile(etPhone.getText().toString());
                 String address = etAddress.getText().toString().trim();
                 String startDate = etStartDate.getText().toString().trim();
                 if (startDate.isEmpty()) startDate = "Tomorrow";
 
-                if (name.isEmpty() || phone.isEmpty() || address.isEmpty()) {
-                    Toast.makeText(requireContext(), "Please enter name, phone, and Rajkot address", Toast.LENGTH_SHORT).show();
+                if (name.length() < 2 || address.isEmpty()) {
+                    Toast.makeText(requireContext(), "Please enter your name and Rajkot address", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                if (!AuthValidator.isValidIndianMobile(phone)) {
+                    Toast.makeText(requireContext(), "Please enter a valid 10-digit Indian mobile number", Toast.LENGTH_SHORT).show();
                     return;
                 }
 

@@ -161,8 +161,8 @@ public class AuthFragment extends Fragment {
         String email = AuthValidator.normalizeEmail(textOf(etEmail));
         String password = textOf(etPassword);
 
-        if (!AuthValidator.isValidEmail(email)) {
-            tilEmail.setError("Enter a valid email address (e.g. name@gmail.com)");
+        if (!AuthValidator.isValidGmail(email)) {
+            tilEmail.setError("Enter a valid @gmail.com address");
             return;
         }
         if (password.length() < 6) {
@@ -205,6 +205,11 @@ public class AuthFragment extends Fragment {
             UserRecord authUser = dbHelper.authenticateUser(email, password);
             if (authUser == null) {
                 tilPassword.setError("Incorrect password. Try again or tap Forgot Password.");
+                return;
+            }
+            if (!AuthValidator.isValidIndianMobile(authUser.phone)) {
+                Toast.makeText(requireContext(), "Please link a valid 10-digit mobile number to order.", Toast.LENGTH_LONG).show();
+                showGmailCompleteDialog(authUser.email, true);
                 return;
             }
             SettingsPrefs.login(requireContext(), authUser.name, authUser.phone,
@@ -411,8 +416,8 @@ public class AuthFragment extends Fragment {
                 String email = AuthValidator.normalizeEmail(textOf(etFEmail));
                 String phone = AuthValidator.normalizeIndianMobile(textOf(etFPhone));
 
-                if (!AuthValidator.isValidEmail(email)) {
-                    tilFEmail.setError("Enter a valid registered email");
+                if (!AuthValidator.isValidGmail(email)) {
+                    tilFEmail.setError("Enter a valid registered @gmail.com address");
                     return;
                 }
                 if (!AuthValidator.isValidIndianMobile(phone)) {

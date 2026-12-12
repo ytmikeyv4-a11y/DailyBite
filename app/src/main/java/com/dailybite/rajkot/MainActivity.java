@@ -24,6 +24,7 @@ import com.dailybite.rajkot.util.SettingsPrefs;
 import com.dailybite.shared.model.CloudStatusUpdate;
 import com.dailybite.shared.model.CloudStoreStatus;
 import com.dailybite.shared.net.DailyBiteCloudClient;
+import com.dailybite.shared.util.AuthValidator;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import java.util.List;
@@ -160,6 +161,23 @@ public class MainActivity extends AppCompatActivity {
             tvStoreClosedBanner.setText("🚫 " + msg);
             tvStoreClosedBanner.setVisibility(View.VISIBLE);
         }
+    }
+
+    public boolean ensureSignedInForOrder() {
+        String email = AuthValidator.normalizeEmail(SettingsPrefs.getUserEmail(this));
+        String phone = AuthValidator.normalizeIndianMobile(SettingsPrefs.getUserPhone(this));
+        if (SettingsPrefs.isLoggedIn(this)
+                && AuthValidator.isValidGmail(email)
+                && AuthValidator.isValidIndianMobile(phone)) {
+            return true;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle("🔐 Sign In Required to Order")
+                .setMessage("Please sign in with a valid @gmail.com address and 10-digit mobile number before placing any order or monthly tiffin subscription.")
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Sign In Now", (d, w) -> openAuth())
+                .show();
+        return false;
     }
 
     public void checkStoreOpenBeforeOrder(Runnable onOpen, Runnable onClosed) {
