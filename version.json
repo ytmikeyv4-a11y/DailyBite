@@ -1,7 +1,7 @@
 {
-  "versionCode": 19,
-  "versionName": "1.18",
+  "versionCode": 20,
+  "versionName": "1.19",
   "apkUrl": "https://github.com/ytmikeyv4-a11y/DailyBite/releases/latest/download/DailyBite.apk",
   "adminApkUrl": "https://github.com/ytmikeyv4-a11y/DailyBite/releases/latest/download/DailyBite-Admin.apk",
-  "releaseNotes": "DailyBite v1.18 \u2014 Live Kitchen status sync & latest improvements."
+  "releaseNotes": "DailyBite v1.19 \u2014 Live Kitchen status sync & latest improvements."
 }
